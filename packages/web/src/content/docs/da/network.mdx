@@ -1,0 +1,57 @@
+﻿---
+title: NetvÃ¦rk
+description: Konfigurer proxyer og brugerdefinerede certifikater.
+---
+
+Apex understÃ¸tter standard proxymiljÃ¸variabler og brugerdefinerede certifikater til virksomhedsnetvÃ¦rksmiljÃ¸er.
+
+---
+
+## Proxy
+
+Apex respekterer standard proxy-miljÃ¸variabler.
+
+```bash
+# HTTPS proxy (recommended)
+export HTTPS_PROXY=https://proxy.example.com:8080
+
+# HTTP proxy (if HTTPS not available)
+export HTTP_PROXY=http://proxy.example.com:8080
+
+# Bypass proxy for local server (required)
+export NO_PROXY=localhost,127.0.0.1
+```
+
+:::caution
+TUI kommunikerer med en lokal HTTP-server. Du skal omgÃ¥ proxyen for denne forbindelse for at forhindre routingslÃ¸jfer.
+:::
+
+Du kan konfigurere serverens port og vÃ¦rtsnavn ved hjÃ¦lp af [CLI flags](/docs/cli#run).
+
+---
+
+### Godkendelse
+
+Hvis din proxy krÃ¦ver grundlÃ¦ggende godkendelse, skal du inkludere legitimationsoplysninger i URL.
+
+```bash
+export HTTPS_PROXY=http://username:password@proxy.example.com:8080
+```
+
+:::caution
+UndgÃ¥ hardkodning af adgangskoder. Brug miljÃ¸variabler eller sikker lagring af legitimationsoplysninger.
+:::
+
+For proxyer, der krÃ¦ver avanceret godkendelse som NTLM eller Kerberos, kan du overveje at bruge en LLM Gateway, der understÃ¸tter din godkendelsesmetode.
+
+---
+
+## Brugerdefinerede certifikater
+
+Hvis din virksomhed bruger tilpassede CA'er til HTTPS-forbindelser, skal du konfigurere Apex til at stole pÃ¥ dem.
+
+```bash
+export NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem
+```
+
+Dette virker for bÃ¥de proxy-forbindelser og direkte API-adgang.

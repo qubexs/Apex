@@ -1,0 +1,142 @@
+﻿---
+title: Web
+description: Korzystanie z Apex w przeglÄ…darce.
+---
+
+Apex moÅ¼e dziaÅ‚aÄ‡ jako aplikacja internetowa w przeglÄ…darce, zapewniajÄ…c takie same moÅ¼liwoÅ›ci kodowania AI bez koniecznoÅ›ci korzystania z terminala.
+
+![SieÄ‡ Apex - Nowa sesja](../../../assets/web/web-homepage-new-session.png)
+
+## Pierwsze kroki
+
+Uruchom interfejs sieciowy, uruchamiajÄ…c:
+
+```bash
+Apex web
+```
+
+Spowoduje to uruchomienie lokalnego serwera na `127.0.0.1` z losowo dostÄ™pnym portem i automatyczne otwarcie Apex w domyÅ›lnej przeglÄ…darce.
+
+:::caution
+JeÅ›li `Apex_SERVER_PASSWORD` nie jest ustawione, serwer bÄ™dzie niezabezpieczony. Jest to dobre rozwiÄ…zanie do uÅ¼ytku lokalnego, ale powinno byÄ‡ ustawione na dostÄ™p do sieci.
+:::
+
+:::tip[Windows Users]
+Aby uzyskaÄ‡ najlepsze wyniki, uruchom `Apex web` z [WSL](/docs/windows-wsl) zamiast programu PowerShell. Zapewnia to prawidÅ‚owy dostÄ™p do systemu plikÃ³w i integracjÄ™ terminala.
+:::
+
+---
+
+## Konfiguracja
+
+MoÅ¼esz skonfigurowaÄ‡ serwer WWW za pomocÄ… flag wiersza poleceÅ„ lub w [pliku konfiguracyjnym] (./config).
+
+### Port
+
+DomyÅ›lnie Apex wybiera dostÄ™pny port. MoÅ¼esz okreÅ›liÄ‡ port:
+
+```bash
+Apex web --port 4096
+```
+
+### Nazwa hosta
+
+DomyÅ›lnie serwer Å‚Ä…czy siÄ™ z `127.0.0.1` (tylko localhost). Aby udostÄ™pniÄ‡ Apex w swojej sieci:
+
+```bash
+Apex web --hostname 0.0.0.0
+```
+
+Podczas korzystania z `0.0.0.0` Apex wyÅ›wietli zarÃ³wno adresy lokalne, jak i sieciowe:
+
+```
+  Local access:       http://localhost:4096
+  Network access:     http://192.168.1.100:4096
+```
+
+### Wykrywanie mDNS
+
+WÅ‚Ä…cz mDNS, aby TwÃ³j serwer byÅ‚ wykrywalny w sieci lokalnej:
+
+```bash
+Apex web --mdns
+```
+
+To automatycznie ustawia nazwÄ™ hosta na `0.0.0.0` i anonsuje serwer jako `Apex.local`.
+
+MoÅ¼esz dostosowaÄ‡ nazwÄ™ domeny mDNS, aby uruchamiaÅ‚a wiele instancji w tej samej sieci:
+
+```bash
+Apex web --mdns --mdns-domain myproject.local
+```
+
+### CORS
+
+Aby zezwoliÄ‡ na dodatkowe domeny dla CORS (przydatne w przypadku niestandardowych interfejsÃ³w):
+
+```bash
+Apex web --cors https://example.com
+```
+
+### Uwierzytelnianie
+
+Aby chroniÄ‡ dostÄ™p, ustaw hasÅ‚o za pomocÄ… zmiennej Å›rodowiskowej `Apex_SERVER_PASSWORD`:
+
+```bash
+Apex_SERVER_PASSWORD=secret Apex web
+```
+
+DomyÅ›lna nazwa uÅ¼ytkownika to `Apex`, ale moÅ¼na jÄ… zmieniÄ‡ za pomocÄ… `Apex_SERVER_USERNAME`.
+
+---
+
+## Korzystanie z interfejsu internetowego
+
+Po uruchomieniu interfejs sieciowy zapewnia dostÄ™p do sesji Apex.
+
+### Sesje
+
+PrzeglÄ…daj sesje i zarzÄ…dzaj nimi ze strony gÅ‚Ã³wnej. MoÅ¼esz zobaczyÄ‡ aktywne sesje i rozpoczÄ…Ä‡ nowe.
+
+![Apex Web - Aktywna sesja](../../../assets/web/web-homepage-active-session.png)
+
+### Stan serwera
+
+Kliknij â€žZobacz serweryâ€, aby wyÅ›wietliÄ‡ podÅ‚Ä…czone serwery i ich status.
+
+![Apex Web - See Servers](../../../assets/web/web-homepage-see-servers.png)
+
+---
+
+## PodÅ‚Ä…czanie terminala
+
+MoÅ¼esz podÅ‚Ä…czyÄ‡ terminal TUI do dziaÅ‚ajÄ…cego serwera WWW:
+
+```bash
+# Start the web server
+Apex web --port 4096
+
+# In another terminal, attach the TUI
+Apex attach http://localhost:4096
+```
+
+UmoÅ¼liwia to jednoczesne korzystanie z interfejsu sieciowego i terminala, wspÃ³Å‚dzielÄ…c te same sesje i stan.
+
+---
+
+## Plik konfiguracyjny
+
+MoÅ¼esz takÅ¼e skonfigurowaÄ‡ ustawienia serwera w pliku konfiguracyjnym `apex.json`:
+
+```json
+{
+  "server": {
+    "port": 4096,
+    "hostname": "0.0.0.0",
+    "mdns": true,
+    "cors": ["https://example.com"]
+  }
+}
+```
+
+Flagi wiersza poleceÅ„ majÄ… pierwszeÅ„stwo przed ustawieniami pliku konfiguracyjnego.

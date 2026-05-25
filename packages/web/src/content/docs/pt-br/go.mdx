@@ -1,0 +1,184 @@
+﻿---
+title: Go
+description: Assinatura de baixo custo para modelos abertos de programaÃ§Ã£o.
+---
+
+import config from "../../../../config.mjs"
+export const console = config.console
+export const email = `mailto:${config.email}`
+
+O Apex Go Ã© uma assinatura de baixo custo â€” **US$ 5 no seu primeiro mÃªs**, depois **US$ 10/mÃªs** â€” que oferece acesso confiÃ¡vel a modelos abertos de programaÃ§Ã£o populares.
+
+O Go funciona como qualquer outro provedor no Apex. VocÃª assina o Apex Go e
+obtÃ©m a sua chave de API. Ele Ã© **totalmente opcional** e vocÃª nÃ£o precisa usÃ¡-lo para
+usar o Apex.
+
+Ele foi projetado principalmente para usuÃ¡rios internacionais, com modelos hospedados nos EUA, na UE e em Singapura para um acesso global estÃ¡vel.
+
+---
+
+## Contexto
+
+Os modelos abertos ficaram muito bons. Eles agora alcanÃ§am um desempenho prÃ³ximo aos
+modelos proprietÃ¡rios para tarefas de programaÃ§Ã£o. E como muitos provedores podem servi-los
+de forma competitiva, eles geralmente sÃ£o muito mais baratos.
+
+No entanto, obter um acesso confiÃ¡vel e de baixa latÃªncia a eles pode ser difÃ­cil. Os provedores
+variam em qualidade e disponibilidade.
+
+:::tip
+Testamos um grupo selecionado de modelos e provedores que funcionam bem com o Apex.
+:::
+
+Para resolver isso, fizemos algumas coisas:
+
+1. Testamos um grupo selecionado de modelos abertos e conversamos com suas equipes sobre a
+   melhor forma de executÃ¡-los.
+2. Em seguida, trabalhamos com alguns provedores para garantir que eles estivessem sendo servidos
+   corretamente.
+3. Por fim, avaliamos por benchmark a combinaÃ§Ã£o de modelo/provedor e elaboramos
+   uma lista que nos sentimos confortÃ¡veis em recomendar.
+
+O Apex Go lhe dÃ¡ acesso a esses modelos por **US$ 5 no seu primeiro mÃªs**, depois **US$ 10/mÃªs**.
+
+---
+
+## Como funciona
+
+O Apex Go funciona como qualquer outro provedor no Apex.
+
+1. VocÃª entra no **<a href={console}>Apex Zen</a>**, assina o Go e
+   copia a sua chave de API.
+2. VocÃª executa o comando `/connect` na TUI, seleciona `Apex Go` e cola
+   a sua chave de API.
+3. Execute `/models` na TUI para ver a lista de modelos disponÃ­veis atravÃ©s do Go.
+
+:::note
+Apenas um membro por workspace pode assinar o Apex Go.
+:::
+
+A lista atual de modelos inclui:
+
+- **GLM-5**
+- **GLM-5.1**
+- **Kimi K2.5**
+- **Kimi K2.6**
+- **MiMo-V2.5**
+- **MiMo-V2.5-Pro**
+- **MiniMax M2.5**
+- **Qwen3.5 Plus**
+- **Qwen3.6 Plus**
+- **MiniMax M2.7**
+- **DeepSeek V4 Pro**
+- **DeepSeek V4 Flash**
+
+A lista de modelos pode mudar conforme testamos e adicionamos novos.
+
+---
+
+## Limites de uso
+
+O Apex Go inclui os seguintes limites:
+
+- **Limite de 5 horas** â€” US$ 12 de uso
+- **Limite semanal** â€” US$ 30 de uso
+- **Limite mensal** â€” US$ 60 de uso
+
+Os limites sÃ£o definidos em valor em dÃ³lares. Isso significa que a sua contagem real de requisiÃ§Ãµes depende do modelo que vocÃª usa. Modelos mais baratos como o MiniMax M2.5 permitem mais requisiÃ§Ãµes, enquanto modelos de custo mais alto como o GLM-5.1 permitem menos.
+
+A tabela abaixo fornece uma contagem estimada de requisiÃ§Ãµes com base nos padrÃµes tÃ­picos de uso do Go:
+
+| Model              | requisiÃ§Ãµes por 5 horas | requisiÃ§Ãµes por semana | requisiÃ§Ãµes por mÃªs |
+| ------------------ | ----------------------- | ---------------------- | ------------------- |
+| GLM-5.1            | 880                     | 2,150                  | 4,300               |
+| GLM-5              | 1,150                   | 2,880                  | 5,750               |
+| Kimi K2.5          | 1,850                   | 4,630                  | 9,250               |
+| Kimi K2.6          | 1,150                   | 2,880                  | 5,750               |
+| MiMo-V2.5 (â‰¤ 256K) | 2,150                   | 5,450                  | 10,900              |
+| MiMo-V2.5-Pro      | 1,290                   | 3,225                  | 6,450               |
+| MiniMax M2.7       | 3,400                   | 8,500                  | 17,000              |
+| MiniMax M2.5       | 6,300                   | 15,900                 | 31,800              |
+| Qwen3.6 Plus       | 3,300                   | 8,200                  | 16,300              |
+| Qwen3.5 Plus       | 10,200                  | 25,200                 | 50,500              |
+| DeepSeek V4 Pro    | 3,450                   | 8,550                  | 17,150              |
+| DeepSeek V4 Flash  | 31,650                  | 79,050                 | 158,150             |
+
+As estimativas baseiam-se nos padrÃµes mÃ©dios de requisiÃ§Ãµes observados:
+
+- GLM-5/5.1 â€” 700 tokens de entrada, 52.000 em cache, 150 tokens de saÃ­da por requisiÃ§Ã£o
+- Kimi K2.5/K2.6 â€” 870 tokens de entrada, 55.000 em cache, 200 tokens de saÃ­da por requisiÃ§Ã£o
+- DeepSeek V4 Pro â€” 750 tokens de entrada, 82.000 em cache, 290 tokens de saÃ­da por requisiÃ§Ã£o
+- DeepSeek V4 Flash â€” 790 tokens de entrada, 68.000 em cache, 280 tokens de saÃ­da por requisiÃ§Ã£o
+- MiniMax M2.7/M2.5 â€” 300 tokens de entrada, 55.000 em cache, 125 tokens de saÃ­da por requisiÃ§Ã£o
+- Qwen3.5 Plus â€” 410 tokens de entrada, 47.000 em cache, 140 tokens de saÃ­da por requisiÃ§Ã£o
+- Qwen3.6 Plus â€” 500 tokens de entrada, 57.000 em cache, 190 tokens de saÃ­da por requisiÃ§Ã£o
+- MiMo-V2.5 â€” 1000 tokens de entrada, 60.000 em cache, 140 tokens de saÃ­da por requisiÃ§Ã£o
+- MiMo-V2.5-Pro â€” 350 tokens de entrada, 41.000 em cache, 250 tokens de saÃ­da por requisiÃ§Ã£o
+
+VocÃª pode acompanhar o seu uso atual no **<a href={console}>console</a>**.
+
+:::tip
+Se vocÃª atingir o limite de uso, pode continuar usando os modelos gratuitos.
+:::
+
+Os limites de uso podem mudar Ã  medida que aprendemos com o uso inicial e o feedback.
+
+---
+
+### Uso alÃ©m dos limites
+
+Se vocÃª tambÃ©m tiver crÃ©ditos no seu saldo do Zen, pode habilitar a opÃ§Ã£o **Use balance**
+no console. Quando habilitada, o Go usarÃ¡ o seu saldo do Zen como alternativa
+apÃ³s vocÃª atingir os seus limites de uso em vez de bloquear as requisiÃ§Ãµes.
+
+---
+
+## Endpoints
+
+VocÃª tambÃ©m pode acessar os modelos do Go atravÃ©s dos seguintes endpoints de API.
+
+| Modelo            | ID do Modelo      | Endpoint                                         | Pacote do AI SDK            |
+| ----------------- | ----------------- | ------------------------------------------------ | --------------------------- |
+| GLM-5.1           | glm-5.1           | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| GLM-5             | glm-5             | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.5         | kimi-k2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.6         | kimi-k2.6         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Pro   | deepseek-v4-pro   | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Flash | deepseek-v4-flash | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5         | mimo-v2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5-Pro     | mimo-v2.5-pro     | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiniMax M2.7      | minimax-m2.7      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| MiniMax M2.5      | minimax-m2.5      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.6 Plus      | qwen3.6-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.5 Plus      | qwen3.5-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+
+O [ID do modelo](/docs/config/#models) na sua configuraÃ§Ã£o do Apex
+usa o formato `Apex-go/<model-id>`. Por exemplo, para o Kimi K2.6, vocÃª usaria
+`Apex-go/kimi-k2.6` na sua configuraÃ§Ã£o.
+
+---
+
+### Modelos
+
+VocÃª pode buscar a lista completa de modelos disponÃ­veis e seus metadados em:
+
+```
+https://apex.ai/zen/go/v1/models
+```
+
+---
+
+## Privacidade
+
+O plano foi projetado principalmente para usuÃ¡rios internacionais, com modelos hospedados em US, EU e Singapore para garantir acesso global estÃ¡vel. Nossos provedores seguem uma polÃ­tica de retenÃ§Ã£o zero e nÃ£o usam seus dados para treinamento de modelos.
+
+---
+
+## Objetivos
+
+Criamos o Apex Go para:
+
+1. Tornar a programaÃ§Ã£o com IA **acessÃ­vel** a mais pessoas com uma assinatura de baixo custo.
+2. Fornecer acesso **confiÃ¡vel** aos melhores modelos abertos de programaÃ§Ã£o.
+3. Ter modelos sob curadoria que sÃ£o **testados e avaliados (benchmarked)** para o uso por agentes de programaÃ§Ã£o.
+4. NÃ£o ter **nenhuma restriÃ§Ã£o de fornecedor (lock-in)**, permitindo que vocÃª use qualquer outro provedor com o Apex tambÃ©m.

@@ -1,0 +1,57 @@
+﻿---
+title: Netzwerk
+description: Konfigurieren Sie Proxys und benutzerdefinierte Zertifikate.
+---
+
+Apex unterstÃ¼tzt Standard-Proxy-Umgebungsvariablen und benutzerdefinierte Zertifikate fÃ¼r Unternehmensnetzwerkumgebungen.
+
+---
+
+## Proxy
+
+Apex respektiert Standard-Proxy-Umgebungsvariablen.
+
+```bash
+# HTTPS proxy (recommended)
+export HTTPS_PROXY=https://proxy.example.com:8080
+
+# HTTP proxy (if HTTPS not available)
+export HTTP_PROXY=http://proxy.example.com:8080
+
+# Bypass proxy for local server (required)
+export NO_PROXY=localhost,127.0.0.1
+```
+
+:::caution
+Der TUI kommuniziert mit einem lokalen HTTP-Server. Sie mÃ¼ssen den Proxy fÃ¼r diese Verbindung umgehen, um Routing-Schleifen zu verhindern.
+:::
+
+Sie kÃ¶nnen den Port und den Hostnamen des Servers mit [CLI flags](/docs/cli#run) konfigurieren.
+
+---
+
+### Authentifizierung
+
+Wenn Ihr Proxy eine Basisauthentifizierung erfordert, geben Sie Anmeldeinformationen in URL ein.
+
+```bash
+export HTTPS_PROXY=http://username:password@proxy.example.com:8080
+```
+
+:::caution
+Vermeiden Sie hartkodierte PasswÃ¶rter. Verwenden Sie Umgebungsvariablen oder einen sicheren Speicher fÃ¼r Anmeldeinformationen.
+:::
+
+FÃ¼r Proxys, die eine erweiterte Authentifizierung wie NTLM oder Kerberos erfordern, sollten Sie die Verwendung eines LLM-Gateways in Betracht ziehen, das Ihre Authentifizierungsmethode unterstÃ¼tzt.
+
+---
+
+## Benutzerdefinierte Zertifikate
+
+Wenn Ihr Unternehmen benutzerdefinierte Zertifizierungsstellen fÃ¼r HTTPS-Verbindungen verwendet, konfigurieren Sie Apex so, dass es ihnen vertraut.
+
+```bash
+export NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem
+```
+
+Dies funktioniert sowohl fÃ¼r Proxy-Verbindungen als auch fÃ¼r den direkten API-Zugriff.

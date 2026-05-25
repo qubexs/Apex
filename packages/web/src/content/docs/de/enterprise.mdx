@@ -1,0 +1,170 @@
+﻿---
+title: Unternehmen
+description: Sichere Verwendung von Apex in Ihrem Unternehmen.
+---
+
+import config from "../../../../config.mjs"
+export const email = `mailto:${config.email}`
+
+Apex Enterprise ist fÃ¼r Organisationen gedacht, die sicherstellen mÃ¶chten, dass ihr Code und ihre Daten niemals ihre Infrastruktur verlassen. Dies kann durch die Verwendung einer zentralen Konfiguration erreicht werden, die in Ihr SSO- und internes AI-Gateway integriert ist.
+
+:::note
+Apex speichert keine Ihrer Code- oder Kontextdaten.
+:::
+
+So starten Sie mit Apex Enterprise:
+
+1. FÃ¼hren Sie einen internen Test mit Ihrem Team durch.
+2. **<a href={email}>Kontaktieren Sie uns</a>**, um Preise und Implementierungsoptionen zu besprechen.
+
+---
+
+## Testphase
+
+Apex ist Open Source und speichert keine Ihrer Code- oder Kontextdaten, sodass Ihr Entwickler einfach [get started](/docs/) und eine Testversion durchfÃ¼hren kann.
+
+---
+
+### Datenverarbeitung
+
+**Apex speichert Ihren Code oder Ihre Kontextdaten nicht.** Die gesamte Verarbeitung erfolgt lokal oder durch direkte API-Aufrufe an Ihren AI-Anbieter.
+
+Das heiÃŸt, solange Sie einen Anbieter Ihres Vertrauens oder einen internen nutzen
+AI-Gateway kÃ¶nnen Sie Apex sicher verwenden.
+
+Die einzige EinschrÃ¤nkung hier ist die optionale Funktion `/share`.
+
+---
+
+#### GesprÃ¤che teilen
+
+Wenn ein Benutzer die Funktion `/share` aktiviert, werden die Konversation und die damit verbundenen Daten an den Dienst gesendet, den wir zum Hosten dieser Freigabeseiten unter Apex.ai verwenden.
+
+Die Daten werden derzeit Ã¼ber das Edge-Netzwerk unseres CDN bereitgestellt und am Edge in der NÃ¤he Ihres Benutzers zwischengespeichert.
+
+Wir empfehlen Ihnen, dies fÃ¼r Ihre Testversion zu deaktivieren.
+
+```json title="apex.json"
+{
+  "$schema": "https://apex.ai/config.json",
+  "share": "disabled"
+}
+```
+
+[Learn more about sharing](/docs/share).
+
+---
+
+### Code-Besitz
+
+**Der gesamte von Apex erstellte Code gehÃ¶rt Ihnen.** Es bestehen keine LizenzbeschrÃ¤nkungen oder EigentumsansprÃ¼che.
+
+---
+
+## Preise
+
+FÃ¼r Apex Enterprise verwenden wir ein Pro-Sitz-Modell. Wenn Sie Ã¼ber ein eigenes LLM-Gateway verfÃ¼gen, berechnen wir keine GebÃ¼hren fÃ¼r die verwendeten Token. FÃ¼r weitere Informationen zu Preisen und Implementierungsoptionen **<a href={email}>kontaktieren Sie uns</a>**.
+
+---
+
+## Bereitstellung
+
+Sobald Sie Ihre Testversion abgeschlossen haben und bereit sind, Apex unter zu verwenden
+FÃ¼r Ihre Organisation kÃ¶nnen Sie **<a href={email}>uns kontaktieren</a>**, um dies zu besprechen
+Preisgestaltung und UmsetzungsmÃ¶glichkeiten.
+
+---
+
+### Zentrale Konfiguration
+
+Wir kÃ¶nnen Apex so einrichten, dass eine einzige zentrale Konfiguration fÃ¼r Ihre gesamte Organisation verwendet wird.
+
+Diese zentralisierte Konfiguration kann in Ihren SSO-Anbieter integriert werden und stellt sicher, dass alle Benutzer nur auf Ihr internes AI-Gateway zugreifen.
+
+---
+
+### SSO-Integration
+
+Ãœber die zentrale Konfiguration kann Apex zur Authentifizierung in den SSO-Anbieter Ihrer Organisation integriert werden.
+
+Dadurch kann Apex Anmeldeinformationen fÃ¼r Ihr internes AI-Gateway Ã¼ber Ihr eigenes IdentitÃ¤tsverwaltungssystem abrufen.
+
+---
+
+### Internes AI-Gateway
+
+Mit der zentralen Konfiguration kann Apex auch so konfiguriert werden, dass nur Ihr internes AI-Gateway verwendet wird.
+
+Sie kÃ¶nnen auch alle anderen AI-Anbieter deaktivieren und so sicherstellen, dass alle Anfragen Ã¼ber die genehmigte Infrastruktur Ihrer Organisation laufen.
+
+---
+
+### Self-Hosting
+
+Wir empfehlen jedoch, die Freigabeseiten zu deaktivieren, um sicherzustellen, dass Ihre Daten niemals verloren gehen
+In Ihrer Organisation kÃ¶nnen wir Ihnen auch dabei helfen, sie selbst in Ihrer Infrastruktur zu hosten.
+
+Dies steht derzeit auf unserer Roadmap. Wenn Sie Interesse haben, **<a href={email}>lassen Sie es uns wissen</a>**.
+
+---
+
+## FAQ
+
+<details>
+<summary>Was ist Apex Enterprise?</summary>
+
+Apex Enterprise ist fÃ¼r Organisationen gedacht, die sicherstellen mÃ¶chten, dass ihr Code und ihre Daten niemals ihre Infrastruktur verlassen. Dies kann durch die Verwendung einer zentralen Konfiguration erreicht werden, die in Ihr SSO- und internes AI-Gateway integriert ist.
+
+</details>
+
+<details>
+<summary>Wie fange ich mit Apex Enterprise an?</summary>
+
+Beginnen Sie einfach mit einem internen Test mit Ihrem Team. Apex speichert standardmÃ¤ÃŸig weder Ihren Code noch Ihre Kontextdaten, was den Einstieg erleichtert.
+
+Dann **<a href={email}>kontaktieren Sie uns</a>**, um Preise und Implementierungsoptionen zu besprechen.
+
+</details>
+
+<details>
+<summary>Wie funktioniert die Preisgestaltung fÃ¼r Unternehmen?</summary>
+
+Wir bieten Enterprise-Preise pro Sitzplatz an. Wenn Sie Ã¼ber ein eigenes LLM-Gateway verfÃ¼gen, berechnen wir keine GebÃ¼hren fÃ¼r die verwendeten Token. FÃ¼r weitere Informationen **<a href={email}>kontaktieren Sie uns</a>** fÃ¼r ein individuelles Angebot, das auf die BedÃ¼rfnisse Ihrer Organisation zugeschnitten ist.
+
+</details>
+
+<details>
+<summary>Sind meine Daten bei Apex Enterprise sicher?</summary>
+
+Ja. Apex speichert Ihren Code oder Ihre Kontextdaten nicht. Die gesamte Verarbeitung erfolgt lokal oder durch direkte API-Anrufe an Ihren AI-Anbieter. Dank zentraler Konfiguration und SSO-Integration bleiben Ihre Daten innerhalb der Infrastruktur Ihres Unternehmens sicher.
+
+</details>
+
+<details>
+<summary>KÃ¶nnen wir unsere eigene private NPM-Registry verwenden?</summary>
+
+Apex unterstÃ¼tzt private NPM-Registrierungen durch Buns native `.npmrc`-DateiunterstÃ¼tzung. Wenn Ihre Organisation eine private Registrierung wie JFrog Artifactory, Nexus oder Ã¤hnliches verwendet, stellen Sie sicher, dass der Entwickler authentifiziert ist, bevor Sie Apex ausfÃ¼hren.
+
+So richten Sie die Authentifizierung mit Ihrer privaten Registrierung ein:
+
+```bash
+npm login --registry=https://your-company.jfrog.io/api/npm/npm-virtual/
+```
+
+Dadurch wird `~/.npmrc` mit Authentifizierungsdetails erstellt. Apex wird automatisch
+Hebe das auf.
+
+:::caution
+Sie mÃ¼ssen bei der privaten Registrierung angemeldet sein, bevor Sie Apex ausfÃ¼hren.
+:::
+
+Alternativ kÃ¶nnen Sie eine `.npmrc`-Datei manuell konfigurieren:
+
+```bash title="~/.npmrc"
+registry=https://your-company.jfrog.io/api/npm/npm-virtual/
+//your-company.jfrog.io/api/npm/npm-virtual/:_authToken=${NPM_AUTH_TOKEN}
+```
+
+Entwickler mÃ¼ssen vor der AusfÃ¼hrung von Apex bei der privaten Registrierung angemeldet sein, um sicherzustellen, dass Pakete aus Ihrer Unternehmensregistrierung installiert werden kÃ¶nnen.
+
+</details>

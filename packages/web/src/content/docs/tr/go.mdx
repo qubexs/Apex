@@ -1,0 +1,170 @@
+﻿---
+title: Go
+description: AÃ§Ä±k kodlama modelleri iÃ§in dÃ¼ÅŸÃ¼k maliyetli abonelik.
+---
+
+import config from "../../../../config.mjs"
+export const console = config.console
+export const email = `mailto:${config.email}`
+
+Apex Go, popÃ¼ler aÃ§Ä±k kodlama modellerine gÃ¼venilir eriÅŸim saÄŸlayan dÃ¼ÅŸÃ¼k maliyetli bir aboneliktir â€” **ilk ayÄ±nÄ±z iÃ§in 5$**, sonrasÄ±nda **aylÄ±k 10$**.
+
+Go, Apex'daki diÄŸer saÄŸlayÄ±cÄ±lar gibi Ã§alÄ±ÅŸÄ±r. Apex Go'ya abone olur ve API anahtarÄ±nÄ±zÄ± alÄ±rsÄ±nÄ±z. Bu **tamamen isteÄŸe baÄŸlÄ±dÄ±r** ve Apex'u kullanmak iÃ§in bunu kullanmanÄ±za gerek yoktur.
+
+DÃ¼nya Ã§apÄ±nda istikrarlÄ± eriÅŸim iÃ§in ABD, AB ve Singapur'da barÄ±ndÄ±rÄ±lan modellerle temel olarak uluslararasÄ± kullanÄ±cÄ±lar iÃ§in tasarlanmÄ±ÅŸtÄ±r.
+
+---
+
+## Arka Plan
+
+AÃ§Ä±k modeller gerÃ§ekten Ã§ok iyi hale geldi. ArtÄ±k kodlama gÃ¶revleri iÃ§in Ã¶zel mÃ¼lk modellere yakÄ±n bir performansa ulaÅŸÄ±yorlar. Ve birÃ§ok saÄŸlayÄ±cÄ± onlara rekabetÃ§i bir ÅŸekilde hizmet verebildiÄŸi iÃ§in genellikle Ã§ok daha ucuzdurlar.
+
+Ancak, bu modellere gÃ¼venilir, dÃ¼ÅŸÃ¼k gecikmeli eriÅŸim saÄŸlamak zor olabilir. SaÄŸlayÄ±cÄ±lar kalite ve eriÅŸilebilirlik aÃ§Ä±sÄ±ndan farklÄ±lÄ±k gÃ¶sterir.
+
+:::tip
+Apex ile iyi Ã§alÄ±ÅŸan seÃ§ili bir model ve saÄŸlayÄ±cÄ± grubunu test ettik.
+:::
+
+Bunu Ã§Ã¶zmek iÃ§in birkaÃ§ ÅŸey yaptÄ±k:
+
+1. SeÃ§ili bir grup aÃ§Ä±k modeli test ettik ve bu modelleri en iyi nasÄ±l Ã§alÄ±ÅŸtÄ±rabileceÄŸimizi Ã¶ÄŸrenmek iÃ§in ekipleriyle gÃ¶rÃ¼ÅŸtÃ¼k.
+2. ArdÄ±ndan, bunlarÄ±n doÄŸru ÅŸekilde sunulduÄŸundan emin olmak iÃ§in birkaÃ§ saÄŸlayÄ±cÄ±yla birlikte Ã§alÄ±ÅŸtÄ±k.
+3. Son olarak, model/saÄŸlayÄ±cÄ± kombinasyonunu kÄ±yasladÄ±k (benchmark) ve gÃ¶nÃ¼l rahatlÄ±ÄŸÄ±yla Ã¶nerebileceÄŸimiz bir liste oluÅŸturduk.
+
+Apex Go, bu modellere **ilk ayÄ±nÄ±z iÃ§in 5$**, ardÄ±ndan **aylÄ±k 10$** karÅŸÄ±lÄ±ÄŸÄ±nda eriÅŸmenizi saÄŸlar.
+
+---
+
+## NasÄ±l Ã§alÄ±ÅŸÄ±r?
+
+Apex Go, Apex'daki diÄŸer saÄŸlayÄ±cÄ±lar gibi Ã§alÄ±ÅŸÄ±r.
+
+1. **<a href={console}>Apex Zen</a>**'e giriÅŸ yapÄ±n, Go'ya abone olun ve API anahtarÄ±nÄ±zÄ± kopyalayÄ±n.
+2. TUI'de `/connect` komutunu Ã§alÄ±ÅŸtÄ±rÄ±n, `Apex Go`yu seÃ§in ve API anahtarÄ±nÄ±zÄ± yapÄ±ÅŸtÄ±rÄ±n.
+3. Go Ã¼zerinden kullanabileceÄŸiniz modellerin listesini gÃ¶rmek iÃ§in TUI'de `/models` komutunu Ã§alÄ±ÅŸtÄ±rÄ±n.
+
+:::note
+Her Ã§alÄ±ÅŸma alanÄ±ndan yalnÄ±zca bir Ã¼ye Apex Go'ya abone olabilir.
+:::
+
+Mevcut model listesi ÅŸunlarÄ± iÃ§erir:
+
+- **GLM-5**
+- **GLM-5.1**
+- **Kimi K2.5**
+- **Kimi K2.6**
+- **MiMo-V2.5**
+- **MiMo-V2.5-Pro**
+- **MiniMax M2.5**
+- **Qwen3.5 Plus**
+- **Qwen3.6 Plus**
+- **MiniMax M2.7**
+- **DeepSeek V4 Pro**
+- **DeepSeek V4 Flash**
+
+Test edip yenilerini ekledikÃ§e model listesi deÄŸiÅŸebilir.
+
+---
+
+## KullanÄ±m limitleri
+
+Apex Go aÅŸaÄŸÄ±daki limitleri iÃ§erir:
+
+- **5 saatlik limit** â€” 12$ kullanÄ±m
+- **HaftalÄ±k limit** â€” 30$ kullanÄ±m
+- **AylÄ±k limit** â€” 60$ kullanÄ±m
+
+Limitler dolar deÄŸeri Ã¼zerinden belirlenmiÅŸtir. Bu, gerÃ§ek istek sayÄ±nÄ±zÄ±n kullandÄ±ÄŸÄ±nÄ±z modele baÄŸlÄ± olduÄŸu anlamÄ±na gelir. MiniMax M2.5 gibi daha ucuz modeller daha fazla isteÄŸe izin verirken, GLM-5.1 gibi yÃ¼ksek maliyetli modeller daha azÄ±na izin verir.
+
+AÅŸaÄŸÄ±daki tablo, tipik Go kullanÄ±m modellerine dayalÄ± tahmini bir istek sayÄ±sÄ± sunmaktadÄ±r:
+
+| Model              | 5 saatte bir istek | haftalÄ±k istek | aylÄ±k istek |
+| ------------------ | ------------------ | -------------- | ----------- |
+| GLM-5.1            | 880                | 2,150          | 4,300       |
+| GLM-5              | 1,150              | 2,880          | 5,750       |
+| Kimi K2.5          | 1,850              | 4,630          | 9,250       |
+| Kimi K2.6          | 1,150              | 2,880          | 5,750       |
+| MiMo-V2.5 (â‰¤ 256K) | 2,150              | 5,450          | 10,900      |
+| MiMo-V2.5-Pro      | 1,290              | 3,225          | 6,450       |
+| MiniMax M2.7       | 3,400              | 8,500          | 17,000      |
+| MiniMax M2.5       | 6,300              | 15,900         | 31,800      |
+| Qwen3.6 Plus       | 3,300              | 8,200          | 16,300      |
+| Qwen3.5 Plus       | 10,200             | 25,200         | 50,500      |
+| DeepSeek V4 Pro    | 3,450              | 8,550          | 17,150      |
+| DeepSeek V4 Flash  | 31,650             | 79,050         | 158,150     |
+
+Tahminler, gÃ¶zlemlenen ortalama istek modellerine dayanmaktadÄ±r:
+
+- GLM-5/5.1 â€” Ä°stek baÅŸÄ±na 700 girdi, 52.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 150 Ã§Ä±ktÄ± token'Ä±
+- Kimi K2.5/K2.6 â€” Ä°stek baÅŸÄ±na 870 girdi, 55.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 200 Ã§Ä±ktÄ± token'Ä±
+- DeepSeek V4 Pro â€” Ä°stek baÅŸÄ±na 750 girdi, 82.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 290 Ã§Ä±ktÄ± token'Ä±
+- DeepSeek V4 Flash â€” Ä°stek baÅŸÄ±na 790 girdi, 68.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 280 Ã§Ä±ktÄ± token'Ä±
+- MiniMax M2.7/M2.5 â€” Ä°stek baÅŸÄ±na 300 girdi, 55.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 125 Ã§Ä±ktÄ± token'Ä±
+- Qwen3.5 Plus â€” Ä°stek baÅŸÄ±na 410 girdi, 47.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 140 Ã§Ä±ktÄ± token'Ä±
+- Qwen3.6 Plus â€” Ä°stek baÅŸÄ±na 500 girdi, 57.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 190 Ã§Ä±ktÄ± token'Ä±
+- MiMo-V2.5 â€” Ä°stek baÅŸÄ±na 1000 girdi, 60.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 140 Ã§Ä±ktÄ± token'Ä±
+- MiMo-V2.5-Pro â€” Ä°stek baÅŸÄ±na 350 girdi, 41.000 Ã¶nbelleÄŸe alÄ±nmÄ±ÅŸ, 250 Ã§Ä±ktÄ± token'Ä±
+
+Mevcut kullanÄ±mÄ±nÄ±zÄ± **<a href={console}>konsoldan</a>** takip edebilirsiniz.
+
+:::tip
+KullanÄ±m sÄ±nÄ±rÄ±na ulaÅŸÄ±rsanÄ±z, Ã¼cretsiz modelleri kullanmaya devam edebilirsiniz.
+:::
+
+Erken kullanÄ±mlardan ve geri bildirimlerden edindiÄŸimiz deneyimlere baÄŸlÄ± olarak kullanÄ±m limitleri deÄŸiÅŸebilir.
+
+---
+
+### Limit dÄ±ÅŸÄ± kullanÄ±m
+
+EÄŸer Zen bakiyenizde kredileriniz varsa, konsoldan **Bakiye kullan (Use balance)** seÃ§eneÄŸini etkinleÅŸtirebilirsiniz. Bu Ã¶zellik etkinleÅŸtirildiÄŸinde, kullanÄ±m limitlerinize ulaÅŸtÄ±ktan sonra Go, istekleri engellemek yerine Zen bakiyenizi kullanmaya devam edecektir.
+
+---
+
+## UÃ§ Noktalar
+
+Go modellerine aÅŸaÄŸÄ±daki API uÃ§ noktalarÄ± aracÄ±lÄ±ÄŸÄ±yla da eriÅŸebilirsiniz.
+
+| Model             | Model ID          | UÃ§ Nokta                                         | AI SDK Paketi               |
+| ----------------- | ----------------- | ------------------------------------------------ | --------------------------- |
+| GLM-5.1           | glm-5.1           | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| GLM-5             | glm-5             | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.5         | kimi-k2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.6         | kimi-k2.6         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Pro   | deepseek-v4-pro   | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Flash | deepseek-v4-flash | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5         | mimo-v2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5-Pro     | mimo-v2.5-pro     | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiniMax M2.7      | minimax-m2.7      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| MiniMax M2.5      | minimax-m2.5      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.6 Plus      | qwen3.6-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.5 Plus      | qwen3.5-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+
+Apex yapÄ±landÄ±rmanÄ±zdaki [model id](/docs/config/#models) formatÄ± `Apex-go/<model-id>` ÅŸeklindedir. Ã–rneÄŸin, Kimi K2.6 iÃ§in yapÄ±landÄ±rmanÄ±zda `Apex-go/kimi-k2.6` kullanmalÄ±sÄ±nÄ±z.
+
+---
+
+### Modeller
+
+Mevcut modellerin tam listesini ve metadata'larÄ±nÄ± ÅŸuradan alabilirsiniz:
+
+```
+https://apex.ai/zen/go/v1/models
+```
+
+---
+
+## Gizlilik
+
+Plan, Ã¶ncelikle uluslararasÄ± kullanÄ±cÄ±lar iÃ§in tasarlanmÄ±ÅŸtÄ±r; dÃ¼nya genelinde istikrarlÄ± eriÅŸim saÄŸlamak iÃ§in modeller US, EU ve Singapore'da barÄ±ndÄ±rÄ±lÄ±r. SaÄŸlayÄ±cÄ±larÄ±mÄ±z sÄ±fÄ±r veri saklama politikasÄ± uygular ve verilerinizi model eÄŸitimi iÃ§in kullanmaz.
+
+---
+
+## Hedefler
+
+Apex Go'yu ÅŸu amaÃ§larla oluÅŸturduk:
+
+1. DÃ¼ÅŸÃ¼k maliyetli bir abonelik ile yapay zeka destekli kodlamayÄ± daha fazla kiÅŸi iÃ§in **eriÅŸilebilir** kÄ±lmak.
+2. En iyi aÃ§Ä±k kodlama modellerine **gÃ¼venilir** eriÅŸim saÄŸlamak.
+3. Kodlama aracÄ±sÄ± (agent) kullanÄ±mÄ± iÃ§in **test edilmiÅŸ ve kÄ±yaslanmÄ±ÅŸ** modelleri bir araya getirmek.
+4. Apex ile diÄŸer saÄŸlayÄ±cÄ±larÄ± da kullanmanÄ±za olanak tanÄ±yarak **kilitlenme (vendor lock-in) olmamasÄ±nÄ±** saÄŸlamak.

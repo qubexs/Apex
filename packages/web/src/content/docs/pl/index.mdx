@@ -1,0 +1,347 @@
+﻿---
+title: WstÄ™p
+description: Zacznij pracÄ™ z Apex.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components"
+import config from "../../../../config.mjs"
+export const console = config.console
+
+[**Apex**](/) to agent kodujÄ…cy AI typu open source. Jest dostÄ™pny jako interfejs terminalowy, aplikacja desktopowa i rozszerzenie IDE.
+
+![Apex TUI z motywem Apex](../../../assets/lander/screenshot.png)
+
+Zacznijmy.
+
+---
+
+#### Warunki wstÄ™pne
+
+Aby uzyskaÄ‡ dostÄ™p do Apex w swoim terminalu, bÄ™dziesz potrzebowaÄ‡:
+
+1. Nowoczesny emulator terminala, taki jak:
+   - [WezTerm](https://wezterm.org), wieloplatformowy
+   - [Alacritty](https://alacritty.org), wieloplatformowy
+   - [Ghostty](https://ghostty.org), Linux i macOS
+   - [Kitty](https://sw.kovidgoyal.net/kitty/), Linux i macOS
+
+2. Klucze API dla dostawcÃ³w LLM, z ktÃ³rych korzystasz.
+
+---
+
+## Instalacja
+
+NajÅ‚atwiej zainstalowaÄ‡ Apex za pomocÄ… skryptu instalacyjnego.
+
+```bash
+curl -fsSL https://apex.ai/install | bash
+```
+
+MoÅ¼esz teÅ¼ uÅ¼yÄ‡ poniÅ¼szych metod instalacji:
+
+- **Przy uÅ¼yciu Node.js**
+
+        <Tabs>
+
+      <TabItem label="npm">
+      ```bash
+      npm install -g Apex-ai
+      ```
+
+          </TabItem>
+
+        <TabItem label="Bun">
+        ```bash
+        bun install -g Apex-ai
+        ```
+
+          </TabItem>
+
+        <TabItem label="pnpm">
+        ```bash
+        pnpm install -g Apex-ai
+        ```
+
+          </TabItem>
+
+        <TabItem label="Yarn">
+        ```bash
+        yarn global add Apex-ai
+        ```
+
+      </TabItem>
+
+  </Tabs>
+
+- **Korzystanie z Homebrew na macOS i Linux**
+
+  ```bash
+  brew install anomalyco/tap/Apex
+  ```
+
+  > W celu uzyskania najbardziej aktualnej wersji zalecamy korzystanie z Apex. Oficjalna formuÅ‚a `brew install Apex` jest utrzymywana przez zespÃ³Å‚ Homebrew i jest aktualizowana.
+
+- **Korzystanie z Paru na Arch Linux**
+
+  ```bash
+  sudo pacman -S Apex           # Arch Linux (Stable)
+  paru -S Apex-bin              # Arch Linux (Latest from AUR)
+  ```
+
+#### Windows
+
+:::tip[Zalecane: Uruchamianie w WSL]
+Aby najlepiej wykorzystaÄ‡ dziaÅ‚anie w systemie Windows, zalecamy wÅ‚Ä…czenie [Podsystemu Windows dla systemu Linux (WSL)](/docs/windows-wsl). Zapewnia to peÅ‚nÄ… kompatybilnoÅ›Ä‡ z funkcjami Apex.
+:::
+
+- **UÅ¼ywajÄ…c Chocolatey**
+
+  ```bash
+  choco install Apex
+  ```
+
+- **Korzystanie z Scoop**
+
+  ```bash
+  scoop install Apex
+  ```
+
+- **Przy uÅ¼yciu NPM**
+
+  ```bash
+  npm install -g Apex-ai
+  ```
+
+- **UÅ¼ywajÄ…c Miseâ€™a**
+
+  ```bash
+  mise use -g github:anomalyco/Apex
+  ```
+
+- **Korzystanie z Dockera**
+
+  ```bash
+  docker run -it --rm ghcr.io/anomalyco/Apex
+  ```
+
+Obecnie pracujemy nad instalacjÄ… Apex w systemie Windows za pomocÄ… Bun.
+
+MoÅ¼esz takÅ¼e pobraÄ‡ plik binarny z [Releases](https://github.com/apex-ai/apex/releases).
+
+---
+
+## Konfiguracja
+
+DziÄ™ki Apex moÅ¼esz korzystaÄ‡ z dowolnego dostawcy LLM, konfigurujÄ…c jego klucze API.
+
+JeÅ›li bÄ™dziesz korzystaÄ‡ z wielu dostawcÃ³w LLM, zalecamy skorzystanie z [Apex Zen](/docs/zen).
+Aby uzyskaÄ‡ dostÄ™p do wyselekcjonowanej listy modeli, ktÃ³re zostaÅ‚y zatwierdzone i zweryfikowane przez zespÃ³Å‚ Apex.
+
+1. Uruchom polecenie `/connect` w TUI, wybierz Apex i przejdÅº do [Apex.ai/auth](https://apex.ai/auth).
+
+   ```txt
+   /connect
+   ```
+
+2. Zaloguj siÄ™, dodaj szczegÃ³Å‚y rozliczeniowe i skopiuj klucz API.
+
+3. Wklej swÃ³j klucz API.
+
+   ```txt
+   â”Œ API key
+   â”‚
+   â”‚
+   â”” enter
+   ```
+
+Alternatywnie moÅ¼esz wybraÄ‡ jednego z dodatkowych dostawcÃ³w. [Dowiedz siÄ™ wiÄ™cej](/docs/providers#directory).
+
+---
+
+## Inicjalizacja
+
+Po skonfigurowaniu dostawcy moÅ¼esz przejÅ›Ä‡ do projektu, nad ktÃ³rym chcesz pracowaÄ‡.
+
+```bash
+cd /path/to/project
+```
+
+Uruchom Apex.
+
+```bash
+Apex
+```
+
+NastÄ™pnie zainicjuj Apex dla projektu, uruchamiajÄ…c odpowiednie polecenie.
+
+```bash frame="none"
+/init
+```
+
+Spowoduje to, Å¼e Apex przeanalizuje TwÃ³j projekt i utworzy plik `AGENTS.md` w katalogu gÅ‚Ã³wnym projektu.
+
+:::tip
+PowinieneÅ› zacommitowaÄ‡ plik `AGENTS.md` swojego projektu w Git.
+:::
+
+Pomaga to Apex zrozumieÄ‡ strukturÄ™ projektu i stosowane wzorce kodowania.
+
+---
+
+## UÅ¼ycie
+
+Teraz moÅ¼esz pracowaÄ‡ nad swoim projektem. MoÅ¼esz zapytaÄ‡ o wszystko!
+
+JeÅ›li dopiero zaczynasz korzystaÄ‡ z agenta kodujÄ…cego AI, oto kilka wskazÃ³wek, ktÃ³re mogÄ… byÄ‡ pomocne.
+
+---
+
+### Zadawaj pytania
+
+MoÅ¼esz poprosiÄ‡ Apex o wyjaÅ›nienie bazy kodu.
+
+:::tip
+UÅ¼yj `@` do wyszukiwania rozmytego plikÃ³w w projekcie.
+:::
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+How is authentication handled in @packages/functions/src/api/index.ts
+```
+
+Jest to pomocne, jeÅ›li istnieje czÄ™Å›Ä‡ bazy kodu, nad ktÃ³rÄ… nie pracowaÅ‚eÅ›.
+
+---
+
+### Dodaj funkcje
+
+MoÅ¼esz poprosiÄ‡ Apex o dodanie nowej funkcji do Twojego projektu. Najpierw zalecamy poproszenie o przygotowanie planu.
+
+1. **StwÃ³rz Plan**
+
+   Apex ma _Plan Mode_, ktÃ³ry umoÅ¼liwia wyÅ‚Ä…czenie zmian i
+   zamiast tego zasugeruje, jak zaimplementowaÄ‡ tÄ™ funkcjÄ™.
+
+   PrzejdÅº do niego za pomocÄ… klawisza **Tab**. Zobaczysz odpowiedni wskaÅºnik w prawym dolnym rogu.
+
+   ```bash frame="none" title="Switch to Plan mode"
+   <TAB>
+   ```
+
+   Opiszmy teraz, co chcemy, Å¼eby zrobiÅ‚.
+
+   ```txt frame="none"
+   When a user deletes a note, we'd like to flag it as deleted in the database.
+   Then create a screen that shows all the recently deleted notes.
+   From this screen, the user can undelete a note or permanently delete it.
+   ```
+
+   Wersja Apex jest bardzo inteligentna, aby zrozumieÄ‡, czego chcesz. To pomaga
+   rozmawiaj z nim tak, jakbyÅ› rozmawiaÅ‚ z mÅ‚odszym programistÄ… w swoim zespole.
+
+   :::tip
+   Podaj Apex kontekst, aby zrozumiaÅ‚, czego chcesz.
+   :::
+
+2. **Udoskonalanie planu**
+
+   Gdy bÄ™dziesz mieÄ‡ plan, moÅ¼esz zostawiÄ‡ go lub dodaÄ‡ wiÄ™cej.
+
+   ```txt frame="none"
+   We'd like to design this new screen using a design I've used before.
+   [Image #1] Take a look at this image and use it as a reference.
+   ```
+
+   :::tip
+   PrzeciÄ…gnij i upuÅ›Ä‡ obrazy do terminala, aby dodaÄ‡ je do monitu.
+   :::
+
+   Apex moÅ¼e zeskanowaÄ‡ obrazy, ktÃ³re mu przekaÅ¼esz i zrozumieÄ‡ je. MoÅ¼esz to zrobiÄ‡, przeciÄ…gajÄ…c i upuszczajÄ…c obraz do terminala.
+
+3. **WprowadÅº zmiany**
+
+   Kiedy juÅ¼ bÄ™dziesz zadowolony z planu, przeÅ‚Ä…cz siÄ™ z powrotem do _Act Mode_ naciskajÄ…c klawisz **Tab**.
+
+   ```bash frame="none"
+   <TAB>
+   ```
+
+   PoproÅ› o wprowadzenie zmian.
+
+   ```bash frame="none"
+   Sounds good! Go ahead and make the changes.
+   ```
+
+---
+
+### WprowadÅº zmiany
+
+Aby wprowadziÄ‡ kolejnÄ… zmianÄ™, moÅ¼esz poprosiÄ‡ Apex lub zrobiÄ‡ to bezpoÅ›rednio bez koniecznoÅ›ci wczeÅ›niejszego przeglÄ…dania planu.
+
+```txt frame="none" "@packages/functions/src/settings.ts" "@packages/functions/src/notes.ts"
+We need to add authentication to the /settings route. Take a look at how this is
+handled in the /notes route in @packages/functions/src/notes.ts and implement
+the same logic in @packages/functions/src/settings.ts
+```
+
+Musisz upewniÄ‡ siÄ™, Å¼e dostarczyÅ‚eÅ› odpowiednie pliki, aby Apex mÃ³gÅ‚ wprowadziÄ‡ zmiany.
+
+---
+
+### Cofnij zmiany
+
+ZaÅ‚Ã³Å¼my, Å¼e prosisz Apex o wprowadzenie zmian.
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+Can you refactor the function in @packages/functions/src/api/index.ts?
+```
+
+Ale zdajesz sobie sprawÄ™, Å¼e to nie jest to, czego chciaÅ‚eÅ›. **MoÅ¼esz cofnÄ…Ä‡** zmiany
+za pomocÄ… polecenia `/undo`.
+
+```bash frame="none"
+/undo
+```
+
+Apex cofnie teraz zmiany i wyÅ›wietli wiadomoÅ›Ä‡ ponownie.
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+Can you refactor the function in @packages/functions/src/api/index.ts?
+```
+
+MoÅ¼esz edytowaÄ‡ monit i poprosiÄ‡ Apex o ponownÄ… prÃ³bÄ™.
+
+:::tip
+MoÅ¼esz uÅ¼yÄ‡ `/undo` wiele razy, aby cofnÄ…Ä‡ wiele zmian.
+:::
+
+MoÅ¼esz teÅ¼ **przywrÃ³ciÄ‡** zmianÄ™ za pomocÄ… polecenia `/redo`.
+
+```bash frame="none"
+/redo
+```
+
+---
+
+## UdostÄ™pnianie
+
+Rozmowy z Apex moÅ¼na [udostÄ™pniaÄ‡ swojemu zespoÅ‚owi](/docs/share).
+
+```bash frame="none"
+/share
+```
+
+Spowoduje to, Å¼e link do bieÅ¼Ä…cej rozmowy zostanie skopiowany do schowka.
+
+:::note
+Rozmowy nie sÄ… ogÃ³lnodostÄ™pne.
+:::
+
+Oto [przykÅ‚adowa rozmowa](https://apex.ai/s/4XP1fce5) z Apex.
+
+---
+
+## Dostosuj
+
+To tyle! JesteÅ› teraz profesjonalistÄ… w korzystaniu z Apex.
+
+Aby dostosowaÄ‡ go do potrzeb, zalecamy [wybranie motywu](/docs/themes), [dostosowanie skrÃ³tÃ³w klawiaturowych](/docs/keybinds), [konfigurowanie programÃ³w formatujÄ…cych kod](/docs/formatters), [tworzenie niestandardowych poleceÅ„](/docs/commands) lub zabawÄ™ z [konfiguracjÄ… Apex](/docs/config).

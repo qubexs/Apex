@@ -1,0 +1,617 @@
+﻿---
+title: CLI
+description: Apex CLI muligheder og kommandoer.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components"
+
+Apex CLI starter som standard [TUI](/docs/tui), nÃ¥r den kÃ¸rer uden nogen argumenter.
+
+```bash
+Apex
+```
+
+Men den accepterer ogsÃ¥ kommandoer som dokumenteret pÃ¥ denne side. Dette giver dig mulighed for at interagere med Apex programmatisk.
+
+```bash
+Apex run "Explain how closures work in JavaScript"
+```
+
+---
+
+### tui
+
+Start Apex terminalbrugergrÃ¦nsefladen.
+
+```bash
+Apex [project]
+```
+
+#### Flag
+
+| Flag                                     | Kort | Beskrivelse                                                                  |
+| ---------------------------------------- | ---- | ---------------------------------------------------------------------------- |
+| <nobr><code>{"--continue"}</code></nobr> | `-c` | FortsÃ¦t sidste session                                                       |
+| <nobr><code>{"--session"}</code></nobr>  | `-s` | Sessions-id for at fortsÃ¦tte                                                 |
+| <nobr><code>{"--fork"}</code></nobr>     |      | Forgren sessionen ved fortsÃ¦ttelse (brug med `--continue` eller `--session`) |
+| <nobr><code>{"--prompt"}</code></nobr>   |      | SpÃ¸rg om at bruge                                                            |
+| <nobr><code>{"--model"}</code></nobr>    | `-m` | Model til brug i form af provider/model                                      |
+| <nobr><code>{"--agent"}</code></nobr>    |      | Agent hos bruge                                                              |
+| <nobr><code>{"--port"}</code></nobr>     |      | Port at lytte pÃ¥                                                             |
+| <nobr><code>{"--hostname"}</code></nobr> |      | VÃ¦rtsnavn at lytte pÃ¥                                                        |
+
+---
+
+## Kommandoer
+
+Apex CLI har ogsÃ¥ fÃ¸lgende kommandoer.
+
+---
+
+### agent
+
+Administrer agenter i Apex.
+
+```bash
+Apex agent [command]
+```
+
+---
+
+### attach
+
+Tilslut en terminal til en allerede kÃ¸rende Apex backend-server startet via `serve` eller `web` kommandoer.
+
+```bash
+Apex attach [url]
+```
+
+Dette gÃ¸r det muligt at bruge TUI med en ekstern Apex backend. For eksempel:
+
+```bash
+# Start the backend server for web/mobile access
+Apex web --port 4096 --hostname 0.0.0.0
+
+# In another terminal, attach the TUI to the running backend
+Apex attach http://10.20.30.40:4096
+```
+
+#### Flag
+
+| Flag                                     | Kort | Beskrivelse                                                                       |
+| ---------------------------------------- | ---- | --------------------------------------------------------------------------------- |
+| <nobr><code>{"--dir"}</code></nobr>      |      | Arbejdsmappe til at starte TUI i                                                  |
+| <nobr><code>{"--continue"}</code></nobr> | `-c` | FortsÃ¦t den seneste session                                                       |
+| <nobr><code>{"--session"}</code></nobr>  | `-s` | Sessions-id for at fortsÃ¦tte                                                      |
+| <nobr><code>{"--fork"}</code></nobr>     |      | Forgren sessionen ved fortsÃ¦ttelse (brug med `--continue` eller `--session`)      |
+| <nobr><code>{"--password"}</code></nobr> | `-p` | Adgangskode til basic auth (standard: `Apex_SERVER_PASSWORD`)                 |
+| <nobr><code>{"--username"}</code></nobr> | `-u` | Brugernavn til basic auth (standard: `Apex_SERVER_USERNAME` eller `Apex`) |
+
+---
+
+#### create
+
+Opret en ny agent med brugerdefineret konfiguration.
+
+```bash
+Apex agent create
+```
+
+Denne kommando vil guide dig gennem oprettelse af en ny agent med en brugerdefineret systemprompt og vÃ¦rktÃ¸jskonfiguration.
+
+---
+
+#### list
+
+Liste over alle tilgÃ¦ngelige agenter.
+
+```bash
+Apex agent list
+```
+
+---
+
+### auth
+
+Kommando til at administrere legitimationsoplysninger og login for udbydere.
+
+```bash
+Apex auth [command]
+```
+
+---
+
+#### login
+
+Apex drives af udbyderlisten pÃ¥ [Models.dev](https://models.dev), sÃ¥ du kan bruge `Apex auth login` til at konfigurere API-nÃ¸gler for enhver udbyder, du vil bruge. Dette er gemt i `~/.local/share/Apex/auth.json`.
+
+```bash
+Apex auth login
+```
+
+NÃ¥r Apex starter op, indlÃ¦ser den udbyderne fra legitimationsfilen. Og hvis der er nogen nÃ¸gler defineret i dine miljÃ¸er eller en `.env` fil i dit projekt.
+
+---
+
+#### list
+
+Viser alle de godkendte udbydere som gemt i legitimationsfilen.
+
+```bash
+Apex auth list
+```
+
+Eller den korte version.
+
+```bash
+Apex auth ls
+```
+
+---
+
+#### logout
+
+Logger dig ud af en udbyder ved at rydde den fra legitimationsfilen.
+
+```bash
+Apex auth logout
+```
+
+---
+
+### github
+
+Administrator GitHub-agenten til lagerautomatisering.
+
+```bash
+Apex github [command]
+```
+
+---
+
+#### install
+
+InstallatÃ¸r GitHub-agenten i dit lager.
+
+```bash
+Apex github install
+```
+
+Dette opsÃ¦tter det nÃ¸dvendige GitHub Actions workflow og guider dig gennem konfigurationsprocessen. [Learn more](/docs/github).
+
+---
+
+#### run
+
+KÃ¸r GitHub-agenten. Dette bruges typisk i GitHub Actions.
+
+```bash
+Apex github run
+```
+
+##### Flag
+
+| Flag                                  | Beskrivelse                                    |
+| ------------------------------------- | ---------------------------------------------- |
+| <nobr><code>{"--event"}</code></nobr> | GitHub mock begivenhed for at kÃ¸re agenten for |
+| <nobr><code>{"--token"}</code></nobr> | GitHub personlig adgangstoken                  |
+
+---
+
+### mcp
+
+Administrator Model Context Protocol-servere.
+
+```bash
+Apex mcp [command]
+```
+
+---
+
+#### add
+
+TilfÃ¸j en MCP-server til din konfiguration.
+
+```bash
+Apex mcp add
+```
+
+Denne kommando vil guide dig gennem tilfÃ¸jelse af enten en lokal eller ekstern MCP-server.
+
+---
+
+#### list
+
+Liste over alle konfigurerede MCP-servere og deres forbindelsesstatus.
+
+```bash
+Apex mcp list
+```
+
+Eller brug den korte version.
+
+```bash
+Apex mcp ls
+```
+
+---
+
+#### auth
+
+Godkendt med en OAuth-aktiveret MCP-server.
+
+```bash
+Apex mcp auth [name]
+```
+
+Hvis du ikke angiver et servernavn, bliver du bedt om at vÃ¦lge blandt tilgÃ¦ngelige OAuth-kompatible servere.
+
+Du kan ogsÃ¥ angive OAuth-kompatible servere og deres godkendelsesstatus.
+
+```bash
+Apex mcp auth list
+```
+
+Eller brug den korte version.
+
+```bash
+Apex mcp auth ls
+```
+
+---
+
+#### logout
+
+Fjern OAuth-legitimationsoplysninger for en MCP-server.
+
+```bash
+Apex mcp logout [name]
+```
+
+---
+
+#### debug
+
+Fejlfinding af OAuth-forbindelsesproblemer for en MCP-server.
+
+```bash
+Apex mcp debug <name>
+```
+
+---
+
+### models
+
+Liste over alle tilgÃ¦ngelige modeller fra konfigurerede udbydere.
+
+```bash
+Apex models [provider]
+```
+
+Denne kommando viser alle tilgÃ¦ngelige modeller pÃ¥ tvÃ¦rs af dine konfigurerede udbydere i formatet `provider/model`.
+
+Dette er nyttigt til at finde ud af det nÃ¸jagtige modelnavn, der skal bruges i [your config](/docs/config/).
+
+Du kan eventuelt videregive et udbyder-id for at filtrere modeller efter den udbyder.
+
+```bash
+Apex models anthropic
+```
+
+#### Flag
+
+| Flag                                    | Beskrivelse                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| <nobr><code>{"--refresh"}</code></nobr> | Opdater modelcachen fra models.dev                                      |
+| <nobr><code>{"--verbose"}</code></nobr> | Brug mere detaljeret modeloutput (inkluderer metadata som omkostninger) |
+
+Brug flaget `--refresh` til at opdatere den cachelagrede modelliste. Dette er nyttigt, nÃ¥r nye modeller er blevet tilfÃ¸jet til en udbyder, og du vil se dem i Apex.
+
+```bash
+Apex models --refresh
+```
+
+---
+
+### run
+
+KÃ¸r Apex i ikke-interaktiv tilstand ved at sende en prompt direkte.
+
+```bash
+Apex run [message..]
+```
+
+Dette er nyttigt til scripting, automatisering, eller nÃ¥r du vil have et hurtigt svar uden at starte hele TUI. F.eks.
+
+```bash "Apex run"
+Apex run Explain the use of context in Go
+```
+
+Du kan ogsÃ¥ vedhÃ¦fte til en kÃ¸rende `Apex serve`-instans for at undgÃ¥ MCP serverens kolde opstartstider ved hver kÃ¸rsel:
+
+```bash
+# Start a headless server in one terminal
+Apex serve
+
+# In another terminal, run commands that attach to it
+Apex run --attach http://localhost:4096 "Explain async/await in JavaScript"
+```
+
+#### Flag
+
+| Flag                                     | Kort | Beskrivelse                                                                         |
+| ---------------------------------------- | ---- | ----------------------------------------------------------------------------------- |
+| <nobr><code>{"--command"}</code></nobr>  |      | Kommandoen til at kÃ¸re, brug besked til args                                        |
+| <nobr><code>{"--continue"}</code></nobr> | `-c` | FortsÃ¦t sidste session                                                              |
+| <nobr><code>{"--session"}</code></nobr>  | `-s` | Sessions-id for at fortsÃ¦tte                                                        |
+| <nobr><code>{"--fork"}</code></nobr>     |      | Forgren sessionen ved fortsÃ¦ttelse (brug med `--continue` eller `--session`)        |
+| <nobr><code>{"--share"}</code></nobr>    |      | Del sessionen                                                                       |
+| <nobr><code>{"--model"}</code></nobr>    | `-m` | Model til brug i form af provider/model                                             |
+| <nobr><code>{"--agent"}</code></nobr>    |      | Agent til brug                                                                      |
+| <nobr><code>{"--file"}</code></nobr>     | `-f` | Fil(er), der skal vedhÃ¦ftes til meddelelsen                                         |
+| <nobr><code>{"--format"}</code></nobr>   |      | Format: standard (formateret) eller json (rÃ¥ JSON hÃ¦ndelser)                        |
+| <nobr><code>{"--title"}</code></nobr>    |      | Titel for sessionen (bruger trunkeret prompt, hvis der ikke er angivet nogen vÃ¦rdi) |
+| <nobr><code>{"--attach"}</code></nobr>   |      | Tilslut til en kÃ¸rende Apex-server (f.eks. http://localhost:4096)               |
+| <nobr><code>{"--password"}</code></nobr> | `-p` | Adgangskode til basic auth (standard: `Apex_SERVER_PASSWORD`)                   |
+| <nobr><code>{"--username"}</code></nobr> | `-u` | Brugernavn til basic auth (standard: `Apex_SERVER_USERNAME` eller `Apex`)   |
+| <nobr><code>{"--dir"}</code></nobr>      |      | Mappe at kÃ¸re i, eller sti pÃ¥ fjernserveren ved tilkobling                          |
+| <nobr><code>{"--variant"}</code></nobr>  |      | Modelvariant (udbyder-specifik rÃ¦sonneringsindsats)                                 |
+| <nobr><code>{"--thinking"}</code></nobr> |      | Vis tÃ¦nkeblokke                                                                     |
+| <nobr><code>{"--port"}</code></nobr>     |      | Port til den lokale server (standard til vilkÃ¥rlig port)                            |
+
+---
+
+### serve
+
+Start en hovedlÃ¸s Apex-server til API-adgang. Tjek [server docs](/docs/server) for den fulde HTTP-grÃ¦nseflade.
+
+```bash
+Apex serve
+```
+
+Dette starter en HTTP-server, der giver API-adgang til Apex-funktionalitet uden TUI-grÃ¦nsefladen. Indstil `Apex_SERVER_PASSWORD` for at aktivere HTTP grundlÃ¦ggende godkendelse (brugernavn er standard til `Apex`).
+
+#### Flag
+
+| Flag                                     | Beskrivelse                                      |
+| ---------------------------------------- | ------------------------------------------------ |
+| <nobr><code>{"--port"}</code></nobr>     | Port at lytte pÃ¥                                 |
+| <nobr><code>{"--hostname"}</code></nobr> | VÃ¦rtsnavn at lytte pÃ¥                            |
+| <nobr><code>{"--mdns"}</code></nobr>     | Aktiver mDNS-opdagelse                           |
+| <nobr><code>{"--cors"}</code></nobr>     | Yderligere browseroprindelse til at tillade CORS |
+
+---
+
+### session
+
+Administrator Apex sessionsholder.
+
+```bash
+Apex session [command]
+```
+
+---
+
+#### list
+
+Liste over alle Apex sessioner.
+
+```bash
+Apex session list
+```
+
+##### Flag
+
+| Flag                                      | Kort | Beskrivelse                            |
+| ----------------------------------------- | ---- | -------------------------------------- |
+| <nobr><code>{"--max-count"}</code></nobr> | `-n` | BegrÃ¦ns til N seneste sessioner        |
+| <nobr><code>{"--format"}</code></nobr>    |      | Outputformat: tabel eller json (tabel) |
+
+---
+
+### stats
+
+Vis tokenbrug og omkostningsstatistikker for dine Apex-sessioner.
+
+```bash
+Apex stats
+```
+
+#### Flag
+
+| Flag                                    | Beskrivelse                                                                 |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| <nobr><code>{"--days"}</code></nobr>    | Vis statistik for de sidste N dage (hele tiden)                             |
+| <nobr><code>{"--tools"}</code></nobr>   | Antal vÃ¦rktÃ¸jer, der skal vises (alle)                                      |
+| <nobr><code>{"--models"}</code></nobr>  | Vis modelbrugsopdeling (skjult som standard). Send et tal for at vise top N |
+| <nobr><code>{"--project"}</code></nobr> | Filtre efter projekt (alle projekter, tom streng: nuvÃ¦rende projekt)        |
+
+---
+
+### export
+
+Eksporter sessionsdata som JSON.
+
+```bash
+Apex export [sessionID]
+```
+
+Hvis du ikke angiver et sessions-id, bliver du bedt om at vÃ¦lge mellem tilgÃ¦ngelige sessioner.
+
+---
+
+### import
+
+Importer sessionsdata fra en JSON fil eller Apex del URL.
+
+```bash
+Apex import <file>
+```
+
+Du kan importere fra en lokal fil eller en Apex share URL.
+
+```bash
+Apex import session.json
+Apex import https://opncd.ai/s/abc123
+```
+
+---
+
+### web
+
+Start en hovedlÃ¸s Apex-server med en webgrÃ¦nseflade.
+
+```bash
+Apex web
+```
+
+Dette starter en HTTP-server og Ã¥bner en webbrowser for at fÃ¥ adgang til Apex via en webgrÃ¦nseflade. Indstil `Apex_SERVER_PASSWORD` for at aktivere HTTP grundlÃ¦ggende godkendelse (brugernavn er standard til `Apex`).
+
+#### Flag
+
+| Flag                                     | Beskrivelse                                      |
+| ---------------------------------------- | ------------------------------------------------ |
+| <nobr><code>{"--port"}</code></nobr>     | Port at lytte pÃ¥                                 |
+| <nobr><code>{"--hostname"}</code></nobr> | VÃ¦rtsnavn at lytte pÃ¥                            |
+| <nobr><code>{"--mdns"}</code></nobr>     | Aktiver mDNS-opdagelse                           |
+| <nobr><code>{"--cors"}</code></nobr>     | Yderligere browseroprindelse til at tillade CORS |
+
+---
+
+### acp
+
+Start en ACP-server (Agent Client Protocol).
+
+```bash
+Apex acp
+```
+
+Denne kommando starter en ACP-server, der kommunikerer via stdin/stdout ved hjÃ¦lp af nd-JSON.
+
+#### Flag
+
+| Flag                                     | Beskrivelse           |
+| ---------------------------------------- | --------------------- |
+| <nobr><code>{"--cwd"}</code></nobr>      | Arbejdsmappe          |
+| <nobr><code>{"--port"}</code></nobr>     | Port at lytte pÃ¥      |
+| <nobr><code>{"--hostname"}</code></nobr> | VÃ¦rtsnavn at lytte pÃ¥ |
+
+---
+
+### uninstall
+
+Afinstaller Apex og fjern alle relaterede filer.
+
+```bash
+Apex uninstall
+```
+
+#### Flag
+
+| Flag                                        | Kort | Beskrivelse                                      |
+| ------------------------------------------- | ---- | ------------------------------------------------ |
+| <nobr><code>{"--keep-config"}</code></nobr> | `-c` | Se konfigurationsfiler                           |
+| <nobr><code>{"--keep-data"}</code></nobr>   | `-d` | Gem sessionsdata og snapshots                    |
+| <nobr><code>{"--dry-run"}</code></nobr>     |      | Vis, hvad der ville blive fjernet uden at fjerne |
+| <nobr><code>{"--force"}</code></nobr>       | `-f` | Spring bekrÃ¦ftelsesspÃ¸rgsmÃ¥l over                |
+
+---
+
+### upgrade
+
+Opdaterer Apex til den nyeste version eller en specifik version.
+
+```bash
+Apex upgrade [target]
+```
+
+For at opgradere til den nyeste version.
+
+```bash
+Apex upgrade
+```
+
+For at opgradere til en bestemt version.
+
+```bash
+Apex upgrade v0.1.48
+```
+
+#### upgrade
+
+| Flag                                   | Kort | Beskrivelse                                                      |
+| -------------------------------------- | ---- | ---------------------------------------------------------------- |
+| <nobr><code>{"--method"}</code></nobr> | `-m` | Installationsmetoden, der blev brugt; curl, npm, pnpm, bun, brew |
+
+---
+
+## Globale flag
+
+Apex CLI tager fÃ¸lgende globale flag.
+
+| Flag                                       | Kort | Beskrivelse                          |
+| ------------------------------------------ | ---- | ------------------------------------ |
+| <nobr><code>{"--help"}</code></nobr>       | `-h` | Vis hjÃ¦lp                            |
+| <nobr><code>{"--version"}</code></nobr>    | `-v` | Udskriftsversionsnummer              |
+| <nobr><code>{"--print-logs"}</code></nobr> |      | Udskriv logfiler til stderr          |
+| <nobr><code>{"--log-level"}</code></nobr>  |      | Logniveau (DEBUG, INFO, WARN, ERROR) |
+
+---
+
+## MiljÃ¸variabler
+
+Apex kan konfigureres ved hjÃ¦lp af miljÃ¸variabler.
+
+| Variabel                              | Skriv   | Beskrivelse                                                           |
+| ------------------------------------- | ------- | --------------------------------------------------------------------- |
+| `Apex_AUTO_SHARE`                 | boolean | Del automatisk session                                                |
+| `Apex_GIT_BASH_PATH`              | string  | Sti til Git Bash eksekverbar pÃ¥ Windows                               |
+| `Apex_CONFIG`                     | string  | Sti til konfigurationsfil                                             |
+| `Apex_TUI_CONFIG`                 | string  | Sti til TUI-konfigurationsfil                                         |
+| `Apex_CONFIG_DIR`                 | string  | Sti til konfigurationsmappe                                           |
+| `Apex_CONFIG_CONTENT`             | string  | Indbygget json-konfigurationsindhold                                  |
+| `Apex_DISABLE_AUTOUPDATE`         | boolean | Deaktiver automatisk opdateringskontrol                               |
+| `Apex_DISABLE_PRUNE`              | boolean | Deaktiver beskÃ¦ring af gamle data                                     |
+| `Apex_DISABLE_TERMINAL_TITLE`     | boolean | Deaktiver automatisk opdatering af terminaltitel                      |
+| `Apex_PERMISSION`                 | string  | Indbygget json-tilladelseskonfiguration                               |
+| `Apex_DISABLE_DEFAULT_PLUGINS`    | boolean | Deaktiver standard plugins                                            |
+| `Apex_DISABLE_LSP_DOWNLOAD`       | boolean | Deaktiver automatisk LSP-serverdownloads                              |
+| `Apex_ENABLE_EXPERIMENTAL_MODELS` | boolean | Aktive eksperimentelle modeller                                       |
+| `Apex_DISABLE_AUTOCOMPACT`        | boolean | Deaktiver automatisk kontekstkomprimering                             |
+| `Apex_DISABLE_CLAUDE_CODE`        | boolean | Deaktiver lÃ¦sning fra `.claude` (prompt + fÃ¦rdigheder)                |
+| `Apex_DISABLE_CLAUDE_CODE_PROMPT` | boolean | Deaktiver lÃ¦sning `~/.claude/CLAUDE.md`                               |
+| `Apex_DISABLE_CLAUDE_CODE_SKILLS` | boolean | Deaktiver indlÃ¦sning af `.claude/skills`                              |
+| `Apex_DISABLE_MODELS_FETCH`       | boolean | Deaktivering af modeller fra eksterne kilder                          |
+| `Apex_FAKE_VCS`                   | string  | Falsk VCS-udbyder til testformÃ¥l                                      |
+| `Apex_CLIENT`                     | string  | Klient-id (standard til `cli`)                                        |
+| `Apex_ENABLE_EXA`                 | boolean | Aktiver Exa-websÃ¸gevÃ¦rktÃ¸jer                                          |
+| `Apex_SERVER_PASSWORD`            | string  | Aktiver grundlÃ¦ggende godkendelse for `serve`/`web`                   |
+| `Apex_SERVER_USERNAME`            | string  | TilsidesÃ¦t grundlÃ¦ggende godkendelsesbrugernavn (standard `Apex`) |
+| `Apex_MODELS_URL`                 | string  | Brugerdefineret URL til hentning af modelkonfiguration                |
+
+---
+
+### Eksperimentel
+
+Disse miljÃ¸variabler muliggÃ¸r eksperimentelle funktioner, der kan Ã¦ndres eller fjernes.
+
+| Variabel                                        | Skriv   | Beskrivelse                                          |
+| ----------------------------------------------- | ------- | ---------------------------------------------------- |
+| `Apex_EXPERIMENTAL`                         | boolean | Aktiver eksperimentelle funktioner under samleflaget |
+| `Apex_EXPERIMENTAL_ICON_DISCOVERY`          | boolean | Aktiver ikonopdagelse                                |
+| `Apex_EXPERIMENTAL_DISABLE_COPY_ON_SELECT`  | boolean | Deaktiver kopi ved valg i TUI                        |
+| `Apex_EXPERIMENTAL_BASH_DEFAULT_TIMEOUT_MS` | nummer  | Standard timeout for bash-kommandoer i ms            |
+| `Apex_EXPERIMENTAL_OUTPUT_TOKEN_MAX`        | nummer  | Maks. output-tokens for LLM-svar                     |
+| `Apex_EXPERIMENTAL_FILEWATCHER`             | boolean | Aktiver filovervÃ¥gning for hele dir                  |
+| `Apex_EXPERIMENTAL_OXFMT`                   | boolean | Aktiver oxfmt formatter                              |
+| `Apex_EXPERIMENTAL_LSP_TOOL`                | boolean | Aktive eksperimenter LSP vÃ¦rktÃ¸j                     |
+| `Apex_EXPERIMENTAL_DISABLE_FILEWATCHER`     | boolean | Deaktiver filovervÃ¥gning                             |
+| `Apex_EXPERIMENTAL_EXA`                     | boolean | Aktive eksperimenter Exa-funktioner                  |
+| `Apex_EXPERIMENTAL_LSP_TY`                  | boolean | Aktiver TY LSP for python-filer                      |
+| `Apex_EXPERIMENTAL_PLAN_MODE`               | boolean | Aktiver plantilstand                                 |
+| `Apex_EXPERIMENTAL_BACKGROUND_SUBAGENTS`    | boolean | Aktiver baggrundsopgaver for subagenter              |
+| `Apex_EXPERIMENTAL_EVENT_SYSTEM`            | boolean | Aktiver eksperimentelt hÃ¦ndelsessystem               |
+| `Apex_EXPERIMENTAL_NATIVE_LLM`              | boolean | Aktiver native LLM-anmodningssti                     |
+| `Apex_EXPERIMENTAL_PARALLEL`                | boolean | Aktiver parallel udfÃ¸relse af websÃ¸gning             |
+| `Apex_EXPERIMENTAL_SCOUT`                   | boolean | Aktiver Scout-subagent                               |
+| `Apex_EXPERIMENTAL_WORKSPACES`              | boolean | Aktiver workspace-understÃ¸ttelse                     |

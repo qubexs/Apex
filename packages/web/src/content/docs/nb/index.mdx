@@ -1,0 +1,359 @@
+﻿---
+title: Introduksjon
+description: Kom i gang med Apex.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components"
+import config from "../../../../config.mjs"
+export const console = config.console
+
+[**Apex**](/) er en Ã¥pen kildekode AI kodeagent. Den er tilgjengelig som et terminalbasert grensesnitt, skrivebordsapp eller IDE-utvidelse.
+
+![Apex TUI med Apex-temaet](../../../assets/lander/screenshot.png)
+
+La oss komme i gang.
+
+---
+
+#### Forutsetninger
+
+For Ã¥ bruke Apex i terminalen din trenger du:
+
+1. En moderne terminalemulator som:
+   - [WezTerm](https://wezterm.org), pÃ¥ tvers av plattformer
+   - [Alacritty](https://alacritty.org), pÃ¥ tvers av plattformer
+   - [Ghostty](https://ghostty.org), Linux og macOS
+   - [Kitty](https://sw.kovidgoyal.net/kitty/), Linux og macOS
+
+2. API-nÃ¸kler for LLM-leverandÃ¸rene du vil bruke.
+
+---
+
+## Installasjon
+
+Den enkleste mÃ¥ten Ã¥ installere Apex pÃ¥ er gjennom installasjonsskriptet.
+
+```bash
+curl -fsSL https://apex.ai/install | bash
+```
+
+Du kan ogsÃ¥ installere den med fÃ¸lgende kommandoer:
+
+- **Bruke Node.js**
+
+        <Tabs>
+
+      <TabItem label="npm">
+      ```bash
+      npm install -g Apex-ai
+      ```
+
+          </TabItem>
+
+        <TabItem label="Bun">
+        ```bash
+        bun install -g Apex-ai
+        ```
+
+          </TabItem>
+
+        <TabItem label="pnpm">
+        ```bash
+        pnpm install -g Apex-ai
+        ```
+
+          </TabItem>
+
+        <TabItem label="Yarn">
+        ```bash
+        yarn global add Apex-ai
+        ```
+
+      </TabItem>
+
+  </Tabs>
+
+- **Bruke Homebrew pÃ¥ macOS og Linux**
+
+  ```bash
+  brew install anomalyco/tap/Apex
+  ```
+
+  > Vi anbefaler Ã¥ bruke Apex-tappen for de mest oppdaterte utgivelsene. Den offisielle `brew install Apex`-formelen vedlikeholdes av Homebrew-teamet og oppdateres sjeldnere.
+
+- **Bruke Paru pÃ¥ Arch Linux**
+
+  ```bash
+  sudo pacman -S Apex           # Arch Linux (Stable)
+  paru -S Apex-bin              # Arch Linux (Latest from AUR)
+  ```
+
+#### Windows
+
+:::tip[Anbefalt: Bruk WSL]
+For den beste opplevelsen pÃ¥ Windows anbefaler vi Ã¥ bruke [Windows Subsystem for Linux (WSL)](/docs/windows-wsl). Det gir bedre ytelse og full kompatibilitet med funksjonene i Apex.
+:::
+
+- **Bruke Chocolatey**
+
+  ```bash
+  choco install Apex
+  ```
+
+- **Bruke Scoop**
+
+  ```bash
+  scoop install Apex
+  ```
+
+- **Bruke npm**
+
+  ```bash
+  npm install -g Apex-ai
+  ```
+
+- **Bruke Mise**
+
+  ```bash
+  mise use -g github:anomalyco/Apex
+  ```
+
+- **Bruke Docker**
+
+  ```bash
+  docker run -it --rm ghcr.io/anomalyco/Apex
+  ```
+
+StÃ¸tte for installasjon av Apex pÃ¥ Windows med Bun er under arbeid.
+
+Du kan ogsÃ¥ hente binÃ¦ren fra [Releases](https://github.com/apex-ai/apex/releases).
+
+---
+
+## Konfigurasjon
+
+Med Apex kan du bruke hvilken som helst LLM-leverandÃ¸r ved Ã¥ konfigurere deres API-nÃ¸kler.
+
+Hvis du er ukjent med LLM-leverandÃ¸rer, anbefaler vi Ã¥ bruke [Apex Zen](/docs/zen).
+Det er en kuratert liste over modeller som har blitt testet og verifisert av Apex-teamet.
+
+1. KjÃ¸r kommandoen `/connect` i TUI, velg Apex og gÃ¥ til [Apex.ai/auth](https://apex.ai/auth).
+
+   ```txt
+   /connect
+   ```
+
+2. Logg pÃ¥, legg til faktureringsdetaljene dine og kopier API-nÃ¸kkelen.
+
+3. Lim inn API-nÃ¸kkelen.
+
+   ```txt
+   â”Œ API key
+   â”‚
+   â”‚
+   â”” enter
+   ```
+
+Alternativt kan du velge en av de andre leverandÃ¸rene. [Finn ut mer](/docs/providers#directory).
+
+---
+
+## Initialisering
+
+NÃ¥ som du har konfigurert en leverandÃ¸r, kan du navigere til et prosjekt som
+du vil jobbe med.
+
+```bash
+cd /path/to/project
+```
+
+Og kjÃ¸r Apex.
+
+```bash
+Apex
+```
+
+Deretter initialiserer du Apex for prosjektet ved Ã¥ kjÃ¸re fÃ¸lgende kommando.
+
+```bash frame="none"
+/init
+```
+
+Dette vil fÃ¥ Apex til Ã¥ analysere prosjektet ditt og opprette en `AGENTS.md`-fil i
+prosjektroten.
+
+:::tip
+Du bÃ¸r overgi prosjektets `AGENTS.md`-fil til Git.
+:::
+
+Dette hjelper Apex med Ã¥ forstÃ¥ prosjektstrukturen og kodingsmÃ¸nstrene
+brukt.
+
+---
+
+## Bruk
+
+Du er nÃ¥ klar til Ã¥ bruke Apex for Ã¥ jobbe med prosjektet ditt. SpÃ¸r det gjerne
+noe!
+
+Hvis du er ukjent med AI-kodeagenter, her er noen eksempler som kan
+hjelpe.
+
+---
+
+### Still spÃ¸rsmÃ¥l
+
+Du kan be Apex forklare kodebasen for deg.
+
+:::tip
+Bruk `@`-tasten for uklart sÃ¸k etter filer i prosjektet.
+:::
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+How is authentication handled in @packages/functions/src/api/index.ts
+```
+
+Dette er nyttig hvis det er en del av kodebasen du ikke har jobbet med.
+
+---
+
+### Legg til funksjonalitet
+
+Du kan be Apex legge til nye funksjoner i prosjektet ditt. Selv om vi fÃ¸rst anbefaler Ã¥ be den om Ã¥ lage en plan.
+
+1. **Lag en plan**
+
+   Apex har en _Plan-modus_ som deaktiverer muligheten til Ã¥ gjÃ¸re endringer og
+   foreslÃ¥r i stedet _hvordan_ den vil implementere funksjonen.
+
+   Bytt til den ved Ã¥ bruke **Tab**-tasten. Du vil se en indikator for dette i nedre hÃ¸yre hjÃ¸rne.
+
+   ```bash frame="none" title="Switch to Plan mode"
+   <TAB>
+   ```
+
+   La oss nÃ¥ beskrive hva vi vil at den skal gjÃ¸re.
+
+   ```txt frame="none"
+   When a user deletes a note, we'd like to flag it as deleted in the database.
+   Then create a screen that shows all the recently deleted notes.
+   From this screen, the user can undelete a note or permanently delete it.
+   ```
+
+   Du bÃ¸r gi Apex nok detaljer til Ã¥ forstÃ¥ hva du Ã¸nsker. Det hjelper
+   Ã¥ snakke med det som om du snakker med en juniorutvikler pÃ¥ laget ditt.
+
+   :::tip
+   Gi Apex mye kontekst og eksempler for Ã¥ hjelpe den Ã¥ forstÃ¥ hva du
+   Ã¸nsker.
+   :::
+
+2. **Iterer pÃ¥ planen**
+
+   NÃ¥r du fÃ¥r en plan, kan du gi den tilbakemelding eller legge til flere detaljer.
+
+   ```txt frame="none"
+   We'd like to design this new screen using a design I've used before.
+   [Image #1] Take a look at this image and use it as a reference.
+   ```
+
+   :::tip
+   Dra og slipp bilder i terminalen for Ã¥ legge dem til ledeteksten.
+   :::
+
+   Apex kan skanne alle bilder du gir den og legge dem til i ledeteksten. Du kan
+   gjÃ¸r dette ved Ã¥ dra og slippe et bilde inn i terminalen.
+
+3. **Bygg funksjonen**
+
+   NÃ¥r du fÃ¸ler deg komfortabel med planen, bytt tilbake til _Byggemodus_ ved Ã¥
+   trykke pÃ¥ **Tab**-tasten igjen.
+
+   ```bash frame="none"
+   <TAB>
+   ```
+
+   Og be den om Ã¥ gjÃ¸re endringene.
+
+   ```bash frame="none"
+   Sounds good! Go ahead and make the changes.
+   ```
+
+---
+
+### GjÃ¸r endringer
+
+For mer enkle endringer kan du be Apex om Ã¥ bygge det direkte
+uten Ã¥ mÃ¥tte gjennomgÃ¥ planen fÃ¸rst.
+
+```txt frame="none" "@packages/functions/src/settings.ts" "@packages/functions/src/notes.ts"
+We need to add authentication to the /settings route. Take a look at how this is
+handled in the /notes route in @packages/functions/src/notes.ts and implement
+the same logic in @packages/functions/src/settings.ts
+```
+
+SÃ¸rg for Ã¥ gi nok detaljer, slik at Apex gjÃ¸r de rette
+endringene.
+
+---
+
+### Angre endringer
+
+La oss si at du ber Apex om Ã¥ gjÃ¸re noen endringer.
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+Can you refactor the function in @packages/functions/src/api/index.ts?
+```
+
+Men du skjÃ¸nner at det ikke er det du Ã¸nsket. Du **kan angre** endringene
+ved Ã¥ bruke kommandoen `/undo`.
+
+```bash frame="none"
+/undo
+```
+
+Apex vil nÃ¥ tilbakestille endringene du har gjort og vise den opprinnelige meldingen
+igjen.
+
+```txt frame="none" "@packages/functions/src/api/index.ts"
+Can you refactor the function in @packages/functions/src/api/index.ts?
+```
+
+Herfra kan du justere ledeteksten og be Apex om Ã¥ prÃ¸ve igjen.
+
+:::tip
+Du kan kjÃ¸re `/undo` flere ganger for Ã¥ angre flere endringer.
+:::
+
+Eller du **kan gjÃ¸re om** endringene ved Ã¥ bruke `/redo`-kommandoen.
+
+```bash frame="none"
+/redo
+```
+
+---
+
+## Deling
+
+Samtalene du har med Apex kan [deles med din
+team](/docs/share).
+
+```bash frame="none"
+/share
+```
+
+Dette vil opprette en kobling til den gjeldende samtalen og kopiere den til utklippstavlen.
+
+:::note
+Samtaler deles ikke som standard.
+:::
+
+Her er en [eksempelsamtale](https://apex.ai/s/4XP1fce5) med Apex.
+
+---
+
+## Tilpasning
+
+Og det er det! Du er nÃ¥ en proff pÃ¥ Ã¥ bruke Apex.
+
+For Ã¥ tilpasse det anbefaler vi Ã¥ [velge et tema](/docs/themes), [tilpasse tastebindingene](/docs/keybinds), [konfigurere kodeformattere](/docs/formatters), [opprette egendefinerte kommandoer](/docs/commands) eller leke med [Apex-konfigurasjonen](/docs/config).

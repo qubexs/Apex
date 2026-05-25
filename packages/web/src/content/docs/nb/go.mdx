@@ -1,0 +1,184 @@
+﻿---
+title: Go
+description: Lavkostnadsabonnement for Ã¥pne kodemodeller.
+---
+
+import config from "../../../../config.mjs"
+export const console = config.console
+export const email = `mailto:${config.email}`
+
+Apex Go er et lavkostnadsabonnement â€” **$5 for din fÃ¸rste mÃ¥ned**, deretter **$10/mÃ¥ned** â€” som gir deg pÃ¥litelig tilgang til populÃ¦re Ã¥pne kodemodeller.
+
+Go fungerer som enhver annen leverandÃ¸r i Apex. Du abonnerer pÃ¥ Apex Go og
+fÃ¥r din API-nÃ¸kkel. Det er **helt valgfritt**, og du trenger ikke Ã¥ bruke det for Ã¥
+bruke Apex.
+
+Det er primÃ¦rt utformet for internasjonale brukere, med modeller driftet i USA, EU og Singapore for stabil global tilgang.
+
+---
+
+## Bakgrunn
+
+Ã…pne modeller har blitt veldig gode. De oppnÃ¥r nÃ¥ ytelse nÃ¦r
+proprietÃ¦re modeller for kodeoppgaver. Og fordi mange leverandÃ¸rer kan tilby dem
+konkurransedyktig, er de vanligvis mye billigere.
+
+Imidlertid kan det vÃ¦re vanskelig Ã¥ fÃ¥ pÃ¥litelig tilgang med lav forsinkelse til dem. LeverandÃ¸rer
+varierer i kvalitet og tilgjengelighet.
+
+:::tip
+Vi testet en utvalgt gruppe modeller og leverandÃ¸rer som fungerer godt med Apex.
+:::
+
+For Ã¥ fikse dette, gjorde vi et par ting:
+
+1. Vi testet en utvalgt gruppe Ã¥pne modeller og snakket med teamene deres om hvordan de
+   best kan kjÃ¸res.
+2. Deretter samarbeidet vi med noen fÃ¥ leverandÃ¸rer for Ã¥ sikre at disse ble levert
+   riktig.
+3. Til slutt utfÃ¸rte vi ytelsestester pÃ¥ kombinasjonen av modell og leverandÃ¸r, og kom frem
+   til en liste som vi trygt kan anbefale.
+
+Apex Go gir deg tilgang til disse modellene for **$5 for din fÃ¸rste mÃ¥ned**, deretter **$10/mÃ¥ned**.
+
+---
+
+## Hvordan det fungerer
+
+Apex Go fungerer som enhver annen leverandÃ¸r i Apex.
+
+1. Du logger inn pÃ¥ **<a href={console}>Apex Zen</a>**, abonnerer pÃ¥ Go, og
+   kopierer din API-nÃ¸kkel.
+2. Du kjÃ¸rer kommandoen `/connect` i TUI-en, velger `Apex Go`, og limer inn
+   din API-nÃ¸kkel.
+3. KjÃ¸r `/models` i TUI-en for Ã¥ se listen over modeller som er tilgjengelige gjennom Go.
+
+:::note
+Kun ett medlem per arbeidsomrÃ¥de kan abonnere pÃ¥ Apex Go.
+:::
+
+Den nÃ¥vÃ¦rende listen over modeller inkluderer:
+
+- **GLM-5**
+- **GLM-5.1**
+- **Kimi K2.5**
+- **Kimi K2.6**
+- **MiMo-V2.5**
+- **MiMo-V2.5-Pro**
+- **MiniMax M2.5**
+- **Qwen3.5 Plus**
+- **Qwen3.6 Plus**
+- **MiniMax M2.7**
+- **DeepSeek V4 Pro**
+- **DeepSeek V4 Flash**
+
+Listen over modeller kan endres etter hvert som vi tester og legger til nye.
+
+---
+
+## Bruksgrenser
+
+Apex Go inkluderer fÃ¸lgende grenser:
+
+- **5-timers grense** â€” $12 i bruk
+- **Ukentlig grense** â€” $30 i bruk
+- **MÃ¥nedlig grense** â€” $60 i bruk
+
+Grensene er definert i dollarverdi. Dette betyr at ditt faktiske antall forespÃ¸rsler avhenger av modellen du bruker. Billigere modeller som MiniMax M2.5 tillater flere forespÃ¸rsler, mens dyrere modeller som GLM-5.1 tillater fÃ¦rre.
+
+Tabellen nedenfor gir et estimert antall forespÃ¸rsler basert pÃ¥ typiske bruksmÃ¸nstre for Go:
+
+| Model              | forespÃ¸rsler per 5 timer | forespÃ¸rsler per uke | forespÃ¸rsler per mÃ¥ned |
+| ------------------ | ------------------------ | -------------------- | ---------------------- |
+| GLM-5.1            | 880                      | 2,150                | 4,300                  |
+| GLM-5              | 1,150                    | 2,880                | 5,750                  |
+| Kimi K2.5          | 1,850                    | 4,630                | 9,250                  |
+| Kimi K2.6          | 1,150                    | 2,880                | 5,750                  |
+| MiMo-V2.5 (â‰¤ 256K) | 2,150                    | 5,450                | 10,900                 |
+| MiMo-V2.5-Pro      | 1,290                    | 3,225                | 6,450                  |
+| MiniMax M2.7       | 3,400                    | 8,500                | 17,000                 |
+| MiniMax M2.5       | 6,300                    | 15,900               | 31,800                 |
+| Qwen3.6 Plus       | 3,300                    | 8,200                | 16,300                 |
+| Qwen3.5 Plus       | 10,200                   | 25,200               | 50,500                 |
+| DeepSeek V4 Pro    | 3,450                    | 8,550                | 17,150                 |
+| DeepSeek V4 Flash  | 31,650                   | 79,050               | 158,150                |
+
+Estimatene er basert pÃ¥ observerte gjennomsnittlige forespÃ¸rselsmÃ¸nstre:
+
+- GLM-5/5.1 â€” 700 input, 52 000 bufret, 150 output-tokens per forespÃ¸rsel
+- Kimi K2.5/K2.6 â€” 870 input, 55 000 bufret, 200 output-tokens per forespÃ¸rsel
+- DeepSeek V4 Pro â€” 750 input, 82 000 bufret, 290 output-tokens per forespÃ¸rsel
+- DeepSeek V4 Flash â€” 790 input, 68 000 bufret, 280 output-tokens per forespÃ¸rsel
+- MiniMax M2.7/M2.5 â€” 300 input, 55 000 bufret, 125 output-tokens per forespÃ¸rsel
+- Qwen3.5 Plus â€” 410 input, 47 000 bufret, 140 output-tokens per forespÃ¸rsel
+- Qwen3.6 Plus â€” 500 input, 57 000 bufret, 190 output-tokens per forespÃ¸rsel
+- MiMo-V2.5 â€” 1000 input, 60 000 bufret, 140 output-tokens per forespÃ¸rsel
+- MiMo-V2.5-Pro â€” 350 input, 41 000 bufret, 250 output-tokens per forespÃ¸rsel
+
+Du kan spore din nÃ¥vÃ¦rende bruk i **<a href={console}>konsollen</a>**.
+
+:::tip
+Hvis du nÃ¥r bruksgrensen, kan du fortsette Ã¥ bruke gratismodellene.
+:::
+
+Bruksgrenser kan endres etter hvert som vi lÃ¦rer fra tidlig bruk og tilbakemeldinger.
+
+---
+
+### Bruk utover grensene
+
+Hvis du ogsÃ¥ har kreditt pÃ¥ din Zen-saldo, kan du aktivere alternativet **Bruk saldo**
+i konsollen. NÃ¥r dette er aktivert, vil Go falle tilbake pÃ¥ din Zen-saldo
+etter at du har nÃ¥dd bruksgrensene dine, i stedet for Ã¥ blokkere forespÃ¸rsler.
+
+---
+
+## Endepunkter
+
+Du kan ogsÃ¥ fÃ¥ tilgang til Go-modeller gjennom fÃ¸lgende API-endepunkter.
+
+| Modell            | Modell-ID         | Endepunkt                                        | AI SDK Package              |
+| ----------------- | ----------------- | ------------------------------------------------ | --------------------------- |
+| GLM-5.1           | glm-5.1           | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| GLM-5             | glm-5             | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.5         | kimi-k2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.6         | kimi-k2.6         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Pro   | deepseek-v4-pro   | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Flash | deepseek-v4-flash | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5         | mimo-v2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5-Pro     | mimo-v2.5-pro     | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiniMax M2.7      | minimax-m2.7      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| MiniMax M2.5      | minimax-m2.5      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.6 Plus      | qwen3.6-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.5 Plus      | qwen3.5-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+
+[Modell-ID-en](/docs/config/#models) i din Apex-konfigurasjon
+bruker formatet `Apex-go/<model-id>`. For eksempel, for Kimi K2.6, vil du
+bruke `Apex-go/kimi-k2.6` i konfigurasjonen din.
+
+---
+
+### Modeller
+
+Du kan hente hele listen over tilgjengelige modeller og metadataene deres fra:
+
+```
+https://apex.ai/zen/go/v1/models
+```
+
+---
+
+## Personvern
+
+Planen er primÃ¦rt utformet for internasjonale brukere, med modeller hostet i US, EU og Singapore for stabil global tilgang. VÃ¥re leverandÃ¸rer fÃ¸lger en zero-retention-policy og bruker ikke dataene dine til modelltrening.
+
+---
+
+## MÃ¥l
+
+Vi opprettet Apex Go for Ã¥:
+
+1. GjÃ¸re AI-koding **tilgjengelig** for flere mennesker med et lavkostnadsabonnement.
+2. Gi **pÃ¥litelig** tilgang til de beste Ã¥pne kodemodellene.
+3. Kuratere modeller som er **testet og ytelsesmÃ¥lt** for bruk av kodeagenter.
+4. Ha **ingen innelÃ¥sing** ved Ã¥ la deg bruke en hvilken som helst annen leverandÃ¸r med Apex ogsÃ¥.

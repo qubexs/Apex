@@ -1,0 +1,184 @@
+﻿---
+title: Go
+description: Povoljna pretplata za otvorene modele za programiranje.
+---
+
+import config from "../../../../config.mjs"
+export const console = config.console
+export const email = `mailto:${config.email}`
+
+Apex Go je povoljna pretplata â€” **$5 za vaÅ¡ prvi mjesec**, a zatim **$10/mjeseÄno** â€” koja vam pruÅ¾a pouzdan pristup popularnim otvorenim modelima za programiranje.
+
+Go radi kao bilo koji drugi provajder u Apex-u. Pretplatite se na Apex Go i
+dobijete svoj API kljuÄ. On je **potpuno opcionalan** i ne morate ga koristiti da
+biste koristili Apex.
+
+Dizajniran je prvenstveno za meÄ‘unarodne korisnike, sa modelima hostovanim u SAD-u, EU i Singapuru za stabilan globalni pristup.
+
+---
+
+## Pozadina
+
+Otvoreni modeli su postali zaista dobri. Sada dostiÅ¾u performanse bliske
+vlasniÄkim modelima za zadatke programiranja. A poÅ¡to ih mnogi provajderi mogu nuditi
+konkurentno, obiÄno su znatno jeftiniji.
+
+MeÄ‘utim, dobiti pouzdan pristup s niskom latencijom do njih moÅ¾e biti teÅ¡ko. Provajderi
+variraju u pogledu kvaliteta i dostupnosti.
+
+:::tip
+Testirali smo odabranu grupu modela i provajdera koji dobro rade sa Apex-om.
+:::
+
+Da bismo to popravili, uradili smo nekoliko stvari:
+
+1. Testirali smo odabranu grupu otvorenih modela i razgovarali s njihovim timovima o tome kako da ih
+   najbolje pokrenemo.
+2. Zatim smo saraÄ‘ivali s nekoliko provajdera kako bismo bili sigurni da se oni ispravno
+   posluÅ¾uju.
+3. Na kraju smo benchmarkovali kombinaciju modela/provajdera i osmislili
+   listu koju rado preporuÄujemo.
+
+Apex Go vam daje pristup ovim modelima za **$5 za vaÅ¡ prvi mjesec**, a zatim **$10/mjeseÄno**.
+
+---
+
+## Kako funkcioniÅ¡e
+
+Apex Go radi kao bilo koji drugi provajder u Apex-u.
+
+1. Prijavite se na **<a href={console}>Apex Zen</a>**, pretplatite se na Go i
+   kopirajte svoj API kljuÄ.
+2. Pokrenite komandu `/connect` u TUI-ju, odaberite `Apex Go` i zalijepite
+   svoj API kljuÄ.
+3. Pokrenite `/models` u TUI-ju da vidite listu modela dostupnih kroz Go.
+
+:::note
+Samo jedan Älan po radnom prostoru (workspace) moÅ¾e se pretplatiti na Apex Go.
+:::
+
+Trenutna lista modela ukljuÄuje:
+
+- **GLM-5**
+- **GLM-5.1**
+- **Kimi K2.5**
+- **Kimi K2.6**
+- **MiMo-V2.5**
+- **MiMo-V2.5-Pro**
+- **MiniMax M2.5**
+- **Qwen3.5 Plus**
+- **Qwen3.6 Plus**
+- **MiniMax M2.7**
+- **DeepSeek V4 Pro**
+- **DeepSeek V4 Flash**
+
+Lista modela se moÅ¾e mijenjati dok testiramo i dodajemo nove.
+
+---
+
+## OgraniÄenja upotrebe
+
+Apex Go ukljuÄuje sljedeÄ‡a ograniÄenja:
+
+- **OgraniÄenje od 5 sati** â€” $12 potroÅ¡nje
+- **SedmiÄno ograniÄenje** â€” $30 potroÅ¡nje
+- **MjeseÄno ograniÄenje** â€” $60 potroÅ¡nje
+
+OgraniÄenja su definisana u dolarskoj vrijednosti. To znaÄi da vaÅ¡ stvarni broj zahtjeva zavisi od modela koji koristite. Jeftiniji modeli poput MiniMax M2.5 omoguÄ‡avaju viÅ¡e zahtjeva, dok skuplji modeli poput GLM-5.1 omoguÄ‡avaju manje.
+
+Tabela ispod pruÅ¾a procijenjeni broj zahtjeva na osnovu tipiÄnih obrazaca koriÅ¡tenja Go pretplate:
+
+| Model              | zahtjeva na 5 sati | zahtjeva sedmiÄno | zahtjeva mjeseÄno |
+| ------------------ | ------------------ | ----------------- | ----------------- |
+| GLM-5.1            | 880                | 2,150             | 4,300             |
+| GLM-5              | 1,150              | 2,880             | 5,750             |
+| Kimi K2.5          | 1,850              | 4,630             | 9,250             |
+| Kimi K2.6          | 1,150              | 2,880             | 5,750             |
+| MiMo-V2.5 (â‰¤ 256K) | 2,150              | 5,450             | 10,900            |
+| MiMo-V2.5-Pro      | 1,290              | 3,225             | 6,450             |
+| MiniMax M2.7       | 3,400              | 8,500             | 17,000            |
+| MiniMax M2.5       | 6,300              | 15,900            | 31,800            |
+| Qwen3.6 Plus       | 3,300              | 8,200             | 16,300            |
+| Qwen3.5 Plus       | 10,200             | 25,200            | 50,500            |
+| DeepSeek V4 Pro    | 3,450              | 8,550             | 17,150            |
+| DeepSeek V4 Flash  | 31,650             | 79,050            | 158,150           |
+
+Procjene se zasnivaju na zapaÅ¾enim prosjeÄnim obrascima zahtjeva:
+
+- GLM-5/5.1 â€” 700 ulaznih (input), 52,000 keÅ¡iranih, 150 izlaznih (output) tokena po zahtjevu
+- Kimi K2.5/K2.6 â€” 870 ulaznih, 55,000 keÅ¡iranih, 200 izlaznih tokena po zahtjevu
+- DeepSeek V4 Pro â€” 750 ulaznih, 82,000 keÅ¡iranih, 290 izlaznih tokena po zahtjevu
+- DeepSeek V4 Flash â€” 790 ulaznih, 68,000 keÅ¡iranih, 280 izlaznih tokena po zahtjevu
+- MiniMax M2.7/M2.5 â€” 300 ulaznih, 55,000 keÅ¡iranih, 125 izlaznih tokena po zahtjevu
+- Qwen3.5 Plus â€” 410 ulaznih, 47,000 keÅ¡iranih, 140 izlaznih tokena po zahtjevu
+- Qwen3.6 Plus â€” 500 ulaznih, 57,000 keÅ¡iranih, 190 izlaznih tokena po zahtjevu
+- MiMo-V2.5 â€” 1000 ulaznih, 60,000 keÅ¡iranih, 140 izlaznih tokena po zahtjevu
+- MiMo-V2.5-Pro â€” 350 ulaznih, 41,000 keÅ¡iranih, 250 izlaznih tokena po zahtjevu
+
+Svoju trenutnu potroÅ¡nju moÅ¾ete pratiti u **<a href={console}>konzoli</a>**.
+
+:::tip
+Ako dostignete ograniÄenje upotrebe, moÅ¾ete nastaviti koristiti besplatne modele.
+:::
+
+OgraniÄenja upotrebe mogu se promijeniti kako budemo uÄili iz rane upotrebe i povratnih informacija.
+
+---
+
+### Upotreba preko ograniÄenja
+
+Ako takoÄ‘er imate kredite na svom Zen balansu, moÅ¾ete omoguÄ‡iti **Use balance**
+opciju u konzoli. Kada je omoguÄ‡eno, Go Ä‡e preÄ‡i na vaÅ¡ Zen balans
+nakon Å¡to dostignete ograniÄenja upotrebe umjesto blokiranja zahtjeva.
+
+---
+
+## Endpointi
+
+TakoÄ‘er moÅ¾ete pristupiti Go modelima putem sljedeÄ‡ih API endpointa.
+
+| Model             | Model ID          | Endpoint                                         | AI SDK Paket                |
+| ----------------- | ----------------- | ------------------------------------------------ | --------------------------- |
+| GLM-5.1           | glm-5.1           | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| GLM-5             | glm-5             | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.5         | kimi-k2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| Kimi K2.6         | kimi-k2.6         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Pro   | deepseek-v4-pro   | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| DeepSeek V4 Flash | deepseek-v4-flash | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5         | mimo-v2.5         | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiMo-V2.5-Pro     | mimo-v2.5-pro     | `https://apex.ai/zen/go/v1/chat/completions` | `@ai-sdk/openai-compatible` |
+| MiniMax M2.7      | minimax-m2.7      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| MiniMax M2.5      | minimax-m2.5      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.6 Plus      | qwen3.6-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+| Qwen3.5 Plus      | qwen3.5-plus      | `https://apex.ai/zen/go/v1/messages`         | `@ai-sdk/anthropic`         |
+
+[Model id](/docs/config/#models) u vaÅ¡oj Apex konfiguraciji
+koristi format `Apex-go/<model-id>`. Na primjer, za Kimi K2.6, koristili biste
+`Apex-go/kimi-k2.6` u svojoj konfiguraciji.
+
+---
+
+### Modeli
+
+Pun spisak dostupnih modela i njihovih metapodataka moÅ¾ete preuzeti na:
+
+```
+https://apex.ai/zen/go/v1/models
+```
+
+---
+
+## Privatnost
+
+Plan je prvenstveno namijenjen meÄ‘unarodnim korisnicima, a modeli su smjeÅ¡teni u US, EU i Singaporeu radi stabilnog globalnog pristupa. NaÅ¡i pruÅ¾aoci usluga primjenjuju politiku nultog zadrÅ¾avanja podataka i ne koriste vaÅ¡e podatke za treniranje modela.
+
+---
+
+## Ciljevi
+
+Napravili smo Apex Go da bismo:
+
+1. UÄinili AI programiranje **dostupnim** veÄ‡em broju ljudi putem povoljne pretplate.
+2. PruÅ¾ili **pouzdan** pristup najboljim otvorenim modelima za programiranje.
+3. Odabrali modele koji su **testirani i benchmarkovani** za upotrebu od strane agenata za programiranje.
+4. Osigurali da **nema zakljuÄavanja (no lock-in)**, omoguÄ‡avajuÄ‡i vam da uz Apex koristite i bilo kojeg drugog provajdera.

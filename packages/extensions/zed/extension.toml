@@ -1,0 +1,36 @@
+id = "apex"
+name = "Apex"
+description = "The open source AI coding agent."
+version = "0.1.0"
+schema_version = 1
+authors = ["YourName"]
+repository = "https://github.com/yourusername/apex"
+
+[agent_servers.apex]
+name = "Apex"
+icon = "./icons/apex.svg"
+
+[agent_servers.apex.targets.darwin-aarch64]
+archive = "https://github.com/yourusername/apex/releases/download/v0.1.0/apex-darwin-arm64.zip"
+cmd = "./apex"
+args = ["acp"]
+
+[agent_servers.apex.targets.darwin-x86_64]
+archive = "https://github.com/yourusername/apex/releases/download/v0.1.0/apex-darwin-x64.zip"
+cmd = "./apex"
+args = ["acp"]
+
+[agent_servers.apex.targets.linux-aarch64]
+archive = "https://github.com/yourusername/apex/releases/download/v0.1.0/apex-linux-arm64.tar.gz"
+cmd = "./apex"
+args = ["acp"]
+
+[agent_servers.apex.targets.linux-x86_64]
+archive = "https://github.com/yourusername/apex/releases/download/v0.1.0/apex-linux-x64.tar.gz"
+cmd = "./apex"
+args = ["acp"]
+
+[agent_servers.apex.targets.windows-x86_64]
+archive = "https://github.com/yourusername/apex/releases/download/v0.1.0/apex-windows-x64.zip"
+cmd = "./apex.exe"
+args = ["acp"]

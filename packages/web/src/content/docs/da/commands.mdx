@@ -1,0 +1,323 @@
+﻿---
+title: Kommandoer
+description: Opret brugerdefinerede kommandoer til gentagne opgaver.
+---
+
+Brugerdefinerede kommandoer giver mulighed for at angive en prompt, du vil kÃ¸re, nÃ¥r denne kommando udfÃ¸res i TUI.
+
+```bash frame="none"
+/my-command
+```
+
+Brugerdefinerede kommandoer er ud over de indbyggede kommandoer som `/init`, `/undo`, `/redo`, `/share`, `/help`. [Learn more](/docs/tui#commands).
+
+---
+
+## Oprettelse af kommandofiler
+
+Opret markdown-filer i mappen `commands/` for at definere brugerdefinerede kommandoer.
+
+Opret `.apex/commands/test.md`:
+
+```md title=".apex/commands/test.md"
+---
+description: Run tests with coverage
+agent: build
+model: anthropic/claude-3-5-sonnet-20241022
+---
+
+Run the full test suite with coverage report and show any failures.
+Focus on the failing tests and suggest fixes.
+```
+
+Frontmatter definerer kommandoegenskaber. Indholdet bliver skabelonen.
+
+Brug kommandoen ved at skrive `/` efterfulgt af kommandonavnet.
+
+```bash frame="none"
+"/test"
+```
+
+---
+
+## Konfiguration
+
+Du kan tilfÃ¸je brugerdefinerede kommandoer gennem Apex-konfigurationen eller ved at oprette markdown-filer i `commands/`-mappen.
+
+---
+
+### JSON
+
+Brug indstillingerne `command` i din Apex [config](/docs/config):
+
+```json title="apex.jsonc" {4-12}
+{
+  "$schema": "https://apex.ai/config.json",
+  "command": {
+    // This becomes the name of the command
+    "test": {
+      // This is the prompt that will be sent to the LLM
+      "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",
+      // This is shown as the description in the TUI
+      "description": "Run tests with coverage",
+      "agent": "build",
+      "model": "anthropic/claude-3-5-sonnet-20241022"
+    }
+  }
+}
+```
+
+Nu kan du kÃ¸re denne kommando i TUI:
+
+```bash frame="none"
+/test
+```
+
+---
+
+### Markdown
+
+Du kan ogsÃ¥ definere kommandoer ved hjÃ¦lp af markdown-filer. Placer dem i:
+
+- Globalt: `~/.config/Apex/commands/`
+- Pr. projekt: `.apex/commands/`
+
+```markdown title="~/.config/Apex/commands/test.md"
+---
+description: Run tests with coverage
+agent: build
+model: anthropic/claude-3-5-sonnet-20241022
+---
+
+Run the full test suite with coverage report and show any failures.
+Focus on the failing tests and suggest fixes.
+```
+
+Markdown-filnavnet bliver kommandonavnet. For eksempel lader `test.md`
+du lÃ¸ber:
+
+```bash frame="none"
+/test
+```
+
+---
+
+## Prompt-konfiguration
+
+SpÃ¸rgsmÃ¥lene til de brugerdefinerede kommandoer understÃ¸tter flere specielle pladsholdere og syntaks.
+
+---
+
+### Argumenter
+
+Send argumenter til kommandoer ved hjÃ¦lp af pladsholderen `$ARGUMENTS`.
+
+```md title=".apex/commands/component.md"
+---
+description: Create a new component
+---
+
+Create a new React component named $ARGUMENTS with TypeScript support.
+Include proper typing and basic structure.
+```
+
+KÃ¸r kommandoen med argumenter:
+
+```bash frame="none"
+/component Button
+```
+
+Og `$ARGUMENTS` vil blive erstattet med `Button`.
+
+Du kan ogsÃ¥ fÃ¥ adgang til individuelle argumenter ved hjÃ¦lp af positionelle parametre:
+
+- `$1` - FÃ¸rste argument
+- `$2` - Andet argument
+- `$3` - Tredje argument
+- Og sÃ¥ videre...
+
+For eksempel:
+
+```md title=".apex/commands/create-file.md"
+---
+description: Create a new file with content
+---
+
+Create a file named $1 in the directory $2
+with the following content: $3
+```
+
+KÃ¸r kommandoen:
+
+```bash frame="none"
+/create-file config.json src "{ \"key\": \"value\" }"
+```
+
+Dette erstatter:
+
+- `$1` med `config.json`
+- `$2` med `src`
+- `$3` med `{ "key": "value" }`
+
+---
+
+### Shell-output
+
+Brug _!`command`_ til at injicere [bash command](/docs/tui#bash-commands) output i din prompt.
+
+For eksempel, for at oprette en brugerdefineret kommando, der analyserer testdÃ¦kning:
+
+```md title=".apex/commands/analyze-coverage.md"
+---
+description: Analyze test coverage
+---
+
+Here are the current test results:
+!`npm test`
+
+Based on these results, suggest improvements to increase coverage.
+```
+
+Eller for at gennemgÃ¥ de seneste Ã¦ndringer:
+
+```md title=".apex/commands/review-changes.md"
+---
+description: Review recent changes
+---
+
+Recent git commits:
+!`git log --oneline -10`
+
+Review these changes and suggest any improvements.
+```
+
+Kommandoer kÃ¸rer i dit projekts rodmappe, og deres output bliver en del af prompten.
+
+---
+
+### Fil-referencer
+
+Inkluder filer i din kommando ved hjÃ¦lp af `@` efterfulgt af filnavnet.
+
+```md title=".apex/commands/review-component.md"
+---
+description: Review component
+---
+
+Review the component in @src/components/Button.tsx.
+Check for performance issues and suggest improvements.
+```
+
+Filindholdet bliver automatisk integreret i prompten.
+
+---
+
+## Indstillinger
+
+Lad os se nÃ¦rmere pÃ¥ konfigurationsmulighederne.
+
+---
+
+### Skabelon (`template`)
+
+Indstillingen `template` definerer den prompt, der sendes til LLM, nÃ¥r kommandoen udfÃ¸res.
+
+```json title="apex.json"
+{
+  "command": {
+    "test": {
+      "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes."
+    }
+  }
+}
+```
+
+Dette er en **pÃ¥krÃ¦vet** konfigurationsindstilling.
+
+---
+
+### Beskrivelse (`description`)
+
+Brug indstillingen `description` til at give en kort beskrivelse af, hvad kommandoen gÃ¸r.
+
+```json title="apex.json"
+{
+  "command": {
+    "test": {
+      "description": "Run tests with coverage"
+    }
+  }
+}
+```
+
+Dette vises som beskrivelsen i TUI, nÃ¥r du indtaster kommandoen.
+
+---
+
+### Agent
+
+Brug `agent`-konfigurationen til valgfrit at angive, hvilken [agent](/docs/agents) der skal udfÃ¸re denne kommando.
+Hvis dette er en [subagent](/docs/agents/#subagents), vil kommandoen som standard udlÃ¸se en subagent pÃ¥kaldelse.
+For at deaktivere denne adfÃ¦rd skal du indstille `subtask` til `false`.
+
+```json title="apex.json"
+{
+  "command": {
+    "review": {
+      "agent": "plan"
+    }
+  }
+}
+```
+
+Dette er en **valgfri** konfigurationsindstilling. Hvis det ikke er angivet, er standarden din nuvÃ¦rende agent.
+
+---
+
+### Underopgave (`subtask`)
+
+Brug `subtask` boolean til at tvinge kommandoen til at udlÃ¸se en [subagent](/docs/agents/#subagents) pÃ¥kaldelse.
+Dette er nyttigt, hvis du Ã¸nsker, at kommandoen ikke skal forurene din primÃ¦re kontekst og vil **tvinge** agenten til at fungere som en underagent,
+Ã¸jeblikkelig `mode` er sat til `primary` pÃ¥ [agent](/docs/agents) konfigurationen.
+
+```json title="apex.json"
+{
+  "command": {
+    "analyze": {
+      "subtask": true
+    }
+  }
+}
+```
+
+Dette er en **valgfri** konfigurationsindstilling.
+
+---
+
+### Model
+
+Brug `model`-konfigurationen til at tilsidesÃ¦tte standardmodellen for denne kommando.
+
+```json title="apex.json"
+{
+  "command": {
+    "analyze": {
+      "model": "anthropic/claude-3-5-sonnet-20241022"
+    }
+  }
+}
+```
+
+Dette er en **valgfri** konfigurationsindstilling.
+
+---
+
+## Indbyggede kommandoer
+
+Apex indeholder flere indbyggede kommandoer som `/init`, `/undo`, `/redo`, `/share`, `/help`; [learn more](/docs/tui#commands).
+
+:::note
+Brugerdefinerede kommandoer kan tilsidesÃ¦tte indbyggede kommandoer.
+:::
+
+Hvis du definerer en brugerdefineret kommando med samme navn, vil den tilsidesÃ¦tte den indbyggede kommando.

@@ -1,0 +1,321 @@
+﻿---
+title: GitHub
+description: Brug Apex i GitHub-problemer og Pull Requests.
+---
+
+Apex integreres med din GitHub arbejdsgang. NÃ¦vn `/Apex` eller `/oc` i din kommentar, og Apex vil udfÃ¸re opgaver i din GitHub Actions-lÃ¸ber.
+
+---
+
+## Funktioner
+
+- **Triageproblemer**: Bed Apex om at undersÃ¸ge et problem og forklare dig det.
+- **Ret og implementer**: Bed Apex om at lÃ¸se et problem eller implementere en funktion. Og det vil fungere i en ny branch og indsende en PR med alle Ã¦ndringerne.
+- **Sikker**: Apex lÃ¸ber inde i din GitHubs lÃ¸bere.
+
+---
+
+## Installation
+
+KÃ¸r fÃ¸lgende kommando i et projekt, der er i en GitHub repo:
+
+```bash
+Apex github install
+```
+
+Dette vil lede dig gennem installation af GitHub-appen, oprettelse af arbejdsgangen og opsÃ¦tning af hemmeligheder.
+
+---
+
+### Manuel opsÃ¦tning
+
+Eller du kan indstille det manuelt.
+
+1. **Installationsprogrammet GitHub-appen**
+
+   GÃ¥ over til [**github.com/apps/Apex-agent**](https://github.com/apps/Apex-agent). SÃ¸rg for, at det er installeret pÃ¥ mÃ¥llageret.
+
+2. **TilfÃ¸j arbejdsgangen**
+
+   TilfÃ¸j fÃ¸lgende workflow-fil til `.github/workflows/Apex.yml` i din repo. SÃ¸rg for at indstille de relevante `model` og nÃ¸dvendige API-nÃ¸gler i `env`.
+
+   ```yml title=".github/workflows/Apex.yml" {24,26}
+   name: Apex
+
+   on:
+     issue_comment:
+       types: [created]
+     pull_request_review_comment:
+       types: [created]
+
+   jobs:
+     Apex:
+       if: |
+         contains(github.event.comment.body, '/oc') ||
+         contains(github.event.comment.body, '/Apex')
+       runs-on: ubuntu-latest
+       permissions:
+         id-token: write
+       steps:
+          - name: Checkout repository
+            uses: actions/checkout@v6
+            with:
+              fetch-depth: 1
+              persist-credentials: false
+
+          - name: Run Apex
+           uses: anomalyco/Apex/github@latest
+           env:
+             ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+           with:
+             model: anthropic/claude-sonnet-4-20250514
+             # share: true
+             # github_token: xxxx
+   ```
+
+3. **Opbevar API-nÃ¸glerne i hemmeligheder**
+
+   I din organisation eller dit projekt **indstillinger** skal du udvide **Hemmeligheder og variabler** til venstre og vÃ¦lge **Handlinger**. Og tilfÃ¸j de nÃ¸dvendige API-nÃ¸gler.
+
+---
+
+## Konfiguration
+
+- `model`: Den model, der skal bruges med Apex. Antager formatet `provider/model`. Dette er **pÃ¥krÃ¦vet**.
+- `agent`: Agenten, der skal bruges. Skal vÃ¦re en primÃ¦r agent. Falder tilbage til `default_agent` fra config eller `"build"`, hvis den ikke findes.
+- `share`: Om Apex-sessionen skal dele. Standard er **true** for offentlige arkiver.
+- `prompt`: Valgfri brugerdefineret prompt for at tilsidesÃ¦tte standardadfÃ¦rden. Brug dette til at tilpasse, hvordan Apex behandler anmodninger.
+- `token`: Valgfrit GitHub adgangstoken til at udfÃ¸re operationer sÃ¥som oprettelse af kommentarer, begÃ¥ Ã¦ndringer og Ã¥bning af Pull Requests. Som standard bruger Apex installationsadgangstokenet fra Apex GitHub-appen, sÃ¥ commits, kommentarer og Pull Requests ser ud til at komme fra appen.
+
+  Alternativt kan du bruge GitHub Action runners [built-in `GITHUB_TOKEN`](Apex) uden at installere Apex GitHub appen. Bare sÃ¸rg for at give de nÃ¸dvendige tilladelser i dit workflow:
+
+  ```yaml
+  permissions:
+    id-token: write
+    contents: write
+    pull-requests: write
+    issues: write
+  ```
+
+  Du kan ogsÃ¥ bruge en [personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)(PAT), hvis det foretrÃ¦kkes.
+
+---
+
+## UnderstÃ¸ttede begivenheder
+
+Apex kan udlÃ¸ses af fÃ¸lgende GitHub hÃ¦ndelser:
+
+| Begivenhedstype               | UdlÃ¸st af                               | Detaljer                                                                                                                |
+| ----------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `issue_comment`               | Kommentarer og problemer eller PR       | NÃ¦vn `/Apex` eller `/oc` i din kommentar. Apex lÃ¦ser kontekst og kan oprette brancher, Ã¥bne PR'er eller svare.  |
+| `pull_request_review_comment` | Kommenter specifikke kodelinjer i en PR | NÃ¦vn `/Apex` eller `/oc`, mens du gennemgÃ¥r koden. Apex modtager filsti, linjenumre og diff-kontekst.           |
+| `issues`                      | Udgave Ã¥bnet eller redigeret            | UdlÃ¸s automatisk Apex, nÃ¥r problemer oprettes eller Ã¦ndres. KrÃ¦ver `prompt` input.                                  |
+| `pull_request`                | PR Ã¥bnet eller opdateret                | UdlÃ¸s automatisk Apex, nÃ¥r PR'er Ã¥bnes, synkroniseres eller genÃ¥bnes. Nyttigt til automatiserede kodegennemgange.   |
+| `schedule`                    | Cron-baseret tidsplan                   | KÃ¸r Apex efter en tidsplan. KrÃ¦ver `prompt` input. Output gÃ¥r til logfiler og PR'er (intet problem ved kommentere). |
+| `workflow_dispatch`           | Manuel trigger fra GitHub UI            | UdlÃ¸s Apex efter behov via fanen Handlinger. KrÃ¦ver `prompt` input. Output gÃ¥r til logfiler og PR'er.               |
+
+### Tidsplan eksempel
+
+KÃ¸r Apex efter en tidsplan for at udfÃ¸re automatiske opgaver:
+
+```yaml title=".github/workflows/Apex-scheduled.yml"
+name: Scheduled Apex Task
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Every Monday at 9am UTC
+
+jobs:
+  Apex:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Run Apex
+        uses: anomalyco/Apex/github@latest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        with:
+          model: anthropic/claude-sonnet-4-20250514
+          prompt: |
+            Review the codebase for any TODO comments and create a summary.
+            If you find issues worth addressing, open an issue to track them.
+```
+
+For planlagte begivenheder er `prompt` input **pÃ¥krÃ¦vet**, da der ikke er nogen kommentarer at udtrÃ¦kke instruktioner fra. Planlagte arbejdsgange kÃ¸rer uden en brugerkontekst til kontrol af tilladelser, sÃ¥ arbejdsgangen skal give `contents: write` og `pull-requests: write`, hvis du forventer, at Apex skal oprette brancher eller PR'er.
+
+---
+
+### Pull Request eksempel
+
+GennemgÃ¥ automatisk PR'er, nÃ¥r de Ã¥bnes eller opdateres:
+
+```yaml title=".github/workflows/Apex-review.yml"
+name: Apex-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: anomalyco/Apex/github@latest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          model: anthropic/claude-sonnet-4-20250514
+          use_github_token: true
+          prompt: |
+            Review this pull request:
+            - Check for code quality issues
+            - Look for potential bugs
+            - Suggest improvements
+```
+
+For `pull_request` hÃ¦ndelser, hvis der ikke er angivet nogen `prompt`, vil Apex som standard gennemgÃ¥ Pull Requesten.
+
+---
+
+### Issues Triage eksempel
+
+Triage automatisk nye problemer. Dette eksempel filtrerer til konti Ã¦ldre end 30 dage for at reducere spam:
+
+```yaml title=".github/workflows/Apex-triage.yml"
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Check account age
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const user = await github.rest.users.getByUsername({
+              username: context.payload.issue.user.login
+            });
+            const created = new Date(user.data.created_at);
+            const days = (Date.now() - created) / (1000 * 60 * 60 * 24);
+            return days >= 30;
+          result-encoding: string
+
+      - uses: actions/checkout@v6
+        if: steps.check.outputs.result == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: anomalyco/Apex/github@latest
+        if: steps.check.outputs.result == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        with:
+          model: anthropic/claude-sonnet-4-20250514
+          prompt: |
+            Review this issue. If there's a clear fix or relevant docs:
+            - Provide documentation links
+            - Add error handling guidance for code examples
+            Otherwise, do not comment.
+```
+
+For `issues` begivenheder er `prompt` input **pÃ¥krÃ¦vet**, da der ikke er nogen kommentarer at udtrÃ¦kke instruktioner fra.
+
+---
+
+## Brugerdefinerede prompter
+
+TilsidesÃ¦t standardprompten for at tilpasse Apexs adfÃ¦rd til din arbejdsgang.
+
+```yaml title=".github/workflows/Apex.yml"
+- uses: anomalyco/Apex/github@latest
+  with:
+    model: anthropic/claude-sonnet-4-5
+    prompt: |
+      Review this pull request:
+      - Check for code quality issues
+      - Look for potential bugs
+      - Suggest improvements
+```
+
+Dette er nyttigt til at hÃ¥ndhÃ¦ve specifikke gennemgangskriterier, kodningsstandarder eller fokusomrÃ¥der, der er relevante for dit projekt.
+
+---
+
+## Eksempler
+
+Her er nogle eksempler pÃ¥, hvordan du kan bruge Apex i GitHub.
+
+- **Forklar et problem**
+
+  TilfÃ¸j denne kommentar i et GitHub-nummer.
+
+  ```
+  /Apex explain this issue
+  ```
+
+  Apex vil lÃ¦se hele trÃ¥den, inklusive alle kommentarer, og svare med en klar forklaring.
+
+- **LÃ¸s et problem**
+
+  I et GitHub-problem skal du sige:
+
+  ```
+  /Apex fix this
+  ```
+
+  Og Apex vil oprette en ny branch, implementere Ã¦ndringer og Ã¥bne en PR med Ã¦ndringer.
+
+- **GennemgÃ¥ PR'er og foretag Ã¦ndringer**
+
+  Efterlad fÃ¸lgende kommentar pÃ¥ en GitHub PR.
+
+  ```
+  Delete the attachment from S3 when the note is removed /oc
+  ```
+
+  Apex vil implementere den Ã¸nskede Ã¦ndring og forpligtelse til den samme PR.
+
+- **GennemgÃ¥ specifikke kodelinjer**
+
+  Efterlad en kommentar direkte pÃ¥ kodelinjer i PR's faneblad "Filer". Apex detekterer automatisk filer, linjenumrene og diff-konteksten for at give prÃ¦cise svar.
+
+  ```
+  [Comment on specific lines in Files tab]
+  /oc add error handling here
+  ```
+
+  NÃ¥r du kommenterer pÃ¥ specifikke linjer, modtager Apex:
+  - Den nÃ¸jagtige fil bliver gennemgÃ¥et
+  - De specifikke kodelinjer
+  - Den omgivende forskellig kontekst
+  - Linjenummeroplysninger
+
+  Dette giver mulighed for mere mÃ¥lrettede anmodninger uden at skulle angive filstier eller linjenumre manuelt.

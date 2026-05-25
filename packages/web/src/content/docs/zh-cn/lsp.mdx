@@ -1,0 +1,189 @@
+﻿---
+title: LSP æœåŠ¡å™¨
+description: Apex ä¸Žä½ çš„ LSP æœåŠ¡å™¨é›†æˆã€‚
+---
+
+Apex ä¸Žä½ çš„è¯­è¨€æœåŠ¡å™¨åè®®ï¼ˆLSPï¼‰é›†æˆï¼Œå¸®åŠ© LLM ä¸Žä½ çš„ä»£ç åº“è¿›è¡Œäº¤äº’ã€‚å®ƒåˆ©ç”¨è¯Šæ–­ä¿¡æ¯å‘ LLM æä¾›åé¦ˆã€‚
+
+---
+
+## å†…ç½®æ”¯æŒ
+
+Apex å†…ç½®äº†å¤šç§é€‚ç”¨äºŽä¸»æµè¯­è¨€çš„ LSP æœåŠ¡å™¨ï¼š
+
+| LSP æœåŠ¡å™¨         | æ‰©å±•å                                                              | è¦æ±‚                                                  |
+| ------------------ | ------------------------------------------------------------------- | ----------------------------------------------------- |
+| astro              | .astro                                                              | ä¸º Astro é¡¹ç›®è‡ªåŠ¨å®‰è£…                                 |
+| bash               | .sh, .bash, .zsh, .ksh                                              | è‡ªåŠ¨å®‰è£… bash-language-server                         |
+| clangd             | .c, .cpp, .cc, .cxx, .c++, .h, .hpp, .hh, .hxx, .h++                | ä¸º C/C++ é¡¹ç›®è‡ªåŠ¨å®‰è£…                                 |
+| csharp             | .cs                                                                 | éœ€è¦å·²å®‰è£… `.NET SDK`                                 |
+| clojure-lsp        | .clj, .cljs, .cljc, .edn                                            | éœ€è¦ `clojure-lsp` å‘½ä»¤å¯ç”¨                           |
+| dart               | .dart                                                               | éœ€è¦ `dart` å‘½ä»¤å¯ç”¨                                  |
+| deno               | .ts, .tsx, .js, .jsx, .mjs                                          | éœ€è¦ `deno` å‘½ä»¤å¯ç”¨ï¼ˆè‡ªåŠ¨æ£€æµ‹ deno.json/deno.jsoncï¼‰ |
+| elixir-ls          | .ex, .exs                                                           | éœ€è¦ `elixir` å‘½ä»¤å¯ç”¨                                |
+| eslint             | .ts, .tsx, .js, .jsx, .mjs, .cjs, .mts, .cts, .vue                  | é¡¹ç›®ä¸­éœ€è¦ `eslint` ä¾èµ–                              |
+| fsharp             | .fs, .fsi, .fsx, .fsscript                                          | éœ€è¦å·²å®‰è£… `.NET SDK`                                 |
+| gleam              | .gleam                                                              | éœ€è¦ `gleam` å‘½ä»¤å¯ç”¨                                 |
+| gopls              | .go                                                                 | éœ€è¦ `go` å‘½ä»¤å¯ç”¨                                    |
+| hls                | .hs, .lhs                                                           | éœ€è¦ `haskell-language-server-wrapper` å‘½ä»¤å¯ç”¨       |
+| jdtls              | .java                                                               | éœ€è¦å·²å®‰è£… `Java SDK (version 21+)`                   |
+| julials            | .jl                                                                 | éœ€è¦å®‰è£… `julia` and `LanguageServer.jl`              |
+| kotlin-ls          | .kt, .kts                                                           | ä¸º Kotlin é¡¹ç›®è‡ªåŠ¨å®‰è£…                                |
+| lua-ls             | .lua                                                                | ä¸º Lua é¡¹ç›®è‡ªåŠ¨å®‰è£…                                   |
+| nixd               | .nix                                                                | éœ€è¦ `nixd` å‘½ä»¤å¯ç”¨                                  |
+| ocaml-lsp          | .ml, .mli                                                           | éœ€è¦ `ocamllsp` å‘½ä»¤å¯ç”¨                              |
+| oxlint             | .ts, .tsx, .js, .jsx, .mjs, .cjs, .mts, .cts, .vue, .astro, .svelte | é¡¹ç›®ä¸­éœ€è¦ `oxlint` ä¾èµ–                              |
+| php intelephense   | .php                                                                | ä¸º PHP é¡¹ç›®è‡ªåŠ¨å®‰è£…                                   |
+| prisma             | .prisma                                                             | éœ€è¦ `prisma` å‘½ä»¤å¯ç”¨                                |
+| pyright            | .py, .pyi                                                           | éœ€è¦å·²å®‰è£… `pyright` ä¾èµ–                             |
+| ruby-lsp (rubocop) | .rb, .rake, .gemspec, .ru                                           | éœ€è¦ `ruby` å’Œ `gem` å‘½ä»¤å¯ç”¨                         |
+| rust               | .rs                                                                 | éœ€è¦ `rust-analyzer` å‘½ä»¤å¯ç”¨                         |
+| sourcekit-lsp      | .swift, .objc, .objcpp                                              | éœ€è¦å·²å®‰è£… `swift`ï¼ˆmacOS ä¸Šä¸º `xcode`ï¼‰              |
+| svelte             | .svelte                                                             | ä¸º Svelte é¡¹ç›®è‡ªåŠ¨å®‰è£…                                |
+| terraform          | .tf, .tfvars                                                        | ä»Ž GitHub releases è‡ªåŠ¨å®‰è£…                           |
+| tinymist           | .typ, .typc                                                         | ä»Ž GitHub releases è‡ªåŠ¨å®‰è£…                           |
+| typescript         | .ts, .tsx, .js, .jsx, .mjs, .cjs, .mts, .cts                        | é¡¹ç›®ä¸­éœ€è¦ `typescript` ä¾èµ–                          |
+| vue                | .vue                                                                | ä¸º Vue é¡¹ç›®è‡ªåŠ¨å®‰è£…                                   |
+| yaml-ls            | .yaml, .yml                                                         | è‡ªåŠ¨å®‰è£… Red Hat yaml-language-server                 |
+| zls                | .zig, .zon                                                          | éœ€è¦ `zig` å‘½ä»¤å¯ç”¨                                   |
+
+å½“æ£€æµ‹åˆ°ä¸Šè¿°æ–‡ä»¶æ‰©å±•åä¸”æ»¡è¶³ç›¸åº”è¦æ±‚æ—¶ï¼ŒLSP æœåŠ¡å™¨ä¼šè‡ªåŠ¨å¯ç”¨ã€‚
+
+:::note
+ä½ å¯ä»¥å°† `Apex_DISABLE_LSP_DOWNLOAD` çŽ¯å¢ƒå˜é‡è®¾ç½®ä¸º `true` æ¥ç¦ç”¨ LSP æœåŠ¡å™¨çš„è‡ªåŠ¨ä¸‹è½½ã€‚
+:::
+
+---
+
+## å·¥ä½œåŽŸç†
+
+å½“ Apex æ‰“å¼€ä¸€ä¸ªæ–‡ä»¶æ—¶ï¼Œå®ƒä¼šï¼š
+
+1. å°†æ–‡ä»¶æ‰©å±•åä¸Žæ‰€æœ‰å·²å¯ç”¨çš„ LSP æœåŠ¡å™¨è¿›è¡ŒåŒ¹é…ã€‚
+2. å¦‚æžœå¯¹åº”çš„ LSP æœåŠ¡å™¨å°šæœªè¿è¡Œï¼Œåˆ™è‡ªåŠ¨å¯åŠ¨å®ƒã€‚
+
+---
+
+## é…ç½®
+
+ä½ å¯ä»¥é€šè¿‡ Apex é…ç½®æ–‡ä»¶ä¸­çš„ `lsp` éƒ¨åˆ†æ¥è‡ªå®šä¹‰ LSP æœåŠ¡å™¨ã€‚
+
+```json title="apex.json"
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": {}
+}
+```
+
+æ¯ä¸ª LSP æœåŠ¡å™¨æ”¯æŒä»¥ä¸‹é…ç½®é¡¹ï¼š
+
+| å±žæ€§             | ç±»åž‹     | æè¿°                              |
+| ---------------- | -------- | --------------------------------- |
+| `disabled`       | boolean  | è®¾ç½®ä¸º `true` å¯ç¦ç”¨è¯¥ LSP æœåŠ¡å™¨ |
+| `command`        | string[] | å¯åŠ¨ LSP æœåŠ¡å™¨çš„å‘½ä»¤             |
+| `extensions`     | string[] | è¯¥ LSP æœåŠ¡å™¨éœ€è¦å¤„ç†çš„æ–‡ä»¶æ‰©å±•å |
+| `env`            | object   | å¯åŠ¨æœåŠ¡å™¨æ—¶è®¾ç½®çš„çŽ¯å¢ƒå˜é‡        |
+| `initialization` | object   | å‘é€ç»™ LSP æœåŠ¡å™¨çš„åˆå§‹åŒ–é€‰é¡¹     |
+
+ä¸‹é¢æ¥çœ‹ä¸€äº›ç¤ºä¾‹ã€‚
+
+---
+
+### çŽ¯å¢ƒå˜é‡
+
+ä½¿ç”¨ `env` å±žæ€§åœ¨å¯åŠ¨ LSP æœåŠ¡å™¨æ—¶è®¾ç½®çŽ¯å¢ƒå˜é‡ï¼š
+
+```json title="apex.json" {5-7}
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": {
+    "rust": {
+      "env": {
+        "RUST_LOG": "debug"
+      }
+    }
+  }
+}
+```
+
+---
+
+### åˆå§‹åŒ–é€‰é¡¹
+
+ä½¿ç”¨ `initialization` å±žæ€§å‘ LSP æœåŠ¡å™¨ä¼ é€’åˆå§‹åŒ–é€‰é¡¹ã€‚è¿™äº›æ˜¯åœ¨ LSP `initialize` è¯·æ±‚æœŸé—´å‘é€çš„æœåŠ¡å™¨ç‰¹å®šè®¾ç½®ï¼š
+
+```json title="apex.json" {5-9}
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": {
+    "typescript": {
+      "initialization": {
+        "preferences": {
+          "importModuleSpecifierPreference": "relative"
+        }
+      }
+    }
+  }
+}
+```
+
+:::note
+åˆå§‹åŒ–é€‰é¡¹å›  LSP æœåŠ¡å™¨è€Œå¼‚ã€‚è¯·æŸ¥é˜…ä½ æ‰€ä½¿ç”¨çš„ LSP æœåŠ¡å™¨çš„æ–‡æ¡£ä»¥äº†è§£å¯ç”¨é€‰é¡¹ã€‚
+:::
+
+---
+
+### ç¦ç”¨ LSP æœåŠ¡å™¨
+
+è¦å…¨å±€ç¦ç”¨**æ‰€æœ‰** LSP æœåŠ¡å™¨ï¼Œå°† `lsp` è®¾ç½®ä¸º `false`ï¼š
+
+```json title="apex.json" {3}
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": false
+}
+```
+
+è¦ç¦ç”¨**ç‰¹å®šçš„** LSP æœåŠ¡å™¨ï¼Œå°† `disabled` è®¾ç½®ä¸º `true`ï¼š
+
+```json title="apex.json" {5}
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": {
+    "typescript": {
+      "disabled": true
+    }
+  }
+}
+```
+
+---
+
+### è‡ªå®šä¹‰ LSP æœåŠ¡å™¨
+
+ä½ å¯ä»¥é€šè¿‡æŒ‡å®šå‘½ä»¤å’Œæ–‡ä»¶æ‰©å±•åæ¥æ·»åŠ è‡ªå®šä¹‰ LSP æœåŠ¡å™¨ï¼š
+
+```json title="apex.json" {4-7}
+{
+  "$schema": "https://apex.ai/config.json",
+  "lsp": {
+    "custom-lsp": {
+      "command": ["custom-lsp-server", "--stdio"],
+      "extensions": [".custom"]
+    }
+  }
+}
+```
+
+---
+
+## è¡¥å……ä¿¡æ¯
+
+### PHP Intelephense
+
+PHP Intelephense é€šè¿‡è®¸å¯è¯å¯†é’¥æä¾›é«˜çº§åŠŸèƒ½ã€‚ä½ å¯ä»¥å°†è®¸å¯è¯å¯†é’¥å•ç‹¬æ”¾åœ¨ä»¥ä¸‹è·¯å¾„çš„æ–‡æœ¬æ–‡ä»¶ä¸­ï¼š
+
+- macOS/Linuxï¼š`$HOME/intelephense/license.txt`
+- Windowsï¼š`%USERPROFILE%/intelephense/license.txt`
+
+è¯¥æ–‡ä»¶åº”ä»…åŒ…å«è®¸å¯è¯å¯†é’¥ï¼Œä¸è¦æ·»åŠ å…¶ä»–ä»»ä½•å†…å®¹ã€‚

@@ -1,0 +1,51 @@
+﻿---
+title: MreÅ¾a
+description: Konfigurirajte proksije i prilagoÄ‘ene certifikate.
+---
+
+Apex podrÅ¾ava standardne proxy varijable okruÅ¾enja i prilagoÄ‘ene certifikate za enterprise mreÅ¾na okruÅ¾enja.
+
+## Proksi
+
+Apex poÅ¡tuje standardne varijable proxy okruÅ¾enja.
+
+```bash
+# HTTPS proxy (recommended)
+export HTTPS_PROXY=https://proxy.example.com:8080
+
+# HTTP proxy (if HTTPS not available)
+export HTTP_PROXY=http://proxy.example.com:8080
+
+# Bypass proxy for local server (required)
+export NO_PROXY=localhost,127.0.0.1
+```
+
+:::caution
+TUI komunicira sa lokalnim HTTP serverom. Morate zaobiÄ‡i proxy za ovu vezu kako biste sprijeÄili petlje usmjeravanja.
+:::
+
+MoÅ¾ete konfigurirati port servera i naziv hosta koristeÄ‡i [CLI flags](/docs/cli#run).
+
+### Autentikacija
+
+Ako vaÅ¡ proxy zahtijeva osnovnu autentifikaciju, ukljuÄite vjerodajnice u URL.
+
+```bash
+export HTTPS_PROXY=http://username:password@proxy.example.com:8080
+```
+
+:::caution
+Izbjegavajte tvrdo kodiranje lozinki. Koristite varijable okruÅ¾enja ili sigurno skladiÅ¡te vjerodajnica.
+:::
+
+Za proxy servere koji zahtijevaju naprednu autentifikaciju poput NTLM ili Kerberos, razmotrite LLM Gateway koji podrÅ¾ava vaÅ¡u metodu autentifikacije.
+
+## PrilagoÄ‘eni certifikati
+
+Ako vaÅ¡e preduzeÄ‡e koristi prilagoÄ‘ene CA-ove za HTTPS veze, konfigurirajte Apex da im vjeruje.
+
+```bash
+export NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem
+```
+
+Ovo radi i za proxy veze i za direktan pristup API-ju.

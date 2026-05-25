@@ -1,0 +1,170 @@
+﻿---
+title: Bedrift
+description: Sikker bruk av Apex i din organisasjon.
+---
+
+import config from "../../../../config.mjs"
+export const email = `mailto:${config.email}`
+
+Apex Enterprise er for organisasjoner som Ã¸nsker Ã¥ sikre at deres kode og data aldri forlater deres infrastruktur. Den kan gjÃ¸re dette ved Ã¥ bruke en sentralisert konfigurasjon som integreres med din SSO og interne AI gateway.
+
+:::note
+Apex lagrer ingen av koden eller kontekstdataene dine.
+:::
+
+For Ã¥ komme i gang med Apex Enterprise:
+
+1. GjÃ¸r en prÃ¸veversjon internt med teamet ditt.
+2. **<a href={email}>Kontakt oss</a>** for Ã¥ diskutere priser og implementeringsalternativer.
+
+---
+
+## PrÃ¸veversjon
+
+Apex er Ã¥pen kildekode og lagrer ingen av koden eller kontekstdataene dine, sÃ¥ utviklerne dine kan ganske enkelt [komme i gang](/docs/) og utfÃ¸re en prÃ¸veversjon.
+
+---
+
+### DatahÃ¥ndtering
+
+**Apex lagrer ikke koden eller kontekstdataene dine.** All behandling skjer lokalt eller gjennom direkte API-anrop til AI-leverandÃ¸ren din.
+
+Dette betyr at sÃ¥ lenge du bruker en leverandÃ¸r du stoler pÃ¥, eller en intern
+AI gateway, kan du bruke Apex sikkert.
+
+Det eneste forbeholdet her er den valgfrie `/share`-funksjonen.
+
+---
+
+#### Deling av samtaler
+
+Hvis en bruker aktiverer funksjonen `/share`, sendes samtalen og dataene knyttet til den til tjenesten vi bruker til Ã¥ vÃ¦re vert for disse delesidene pÃ¥ Apex.ai.
+
+Dataene leveres for Ã¸yeblikket gjennom vÃ¥rt CDNs edge-nettverk, og bufres pÃ¥ kanten nÃ¦r brukerne dine.
+
+Vi anbefaler at du deaktiverer dette for prÃ¸veversjonen.
+
+```json title="apex.json"
+{
+  "$schema": "https://apex.ai/config.json",
+  "share": "disabled"
+}
+```
+
+[Finn ut mer om deling](/docs/share).
+
+---
+
+### Kodeeierskap
+
+**Du eier all kode produsert av Apex.** Det er ingen lisensieringsbegrensninger eller eierskapskrav.
+
+---
+
+## Priser
+
+Vi bruker en per-sete-modell for Apex Enterprise. Hvis du har din egen LLM-gateway, tar vi ikke betalt for tokens som brukes. For mer informasjon om priser og implementeringsalternativer, **<a href={email}>kontakt oss</a>**.
+
+---
+
+## Implementering
+
+NÃ¥r du har fullfÃ¸rt prÃ¸veversjonen og du er klar til Ã¥ bruke Apex pÃ¥
+organisasjonen din, kan du **<a href={email}>kontakte oss</a>** for Ã¥ diskutere
+prissetting og implementeringsalternativer.
+
+---
+
+### Sentral konfigurasjon
+
+Vi kan sette opp Apex for Ã¥ bruke en enkelt sentral konfigurasjon for hele organisasjonen din.
+
+Denne sentraliserte konfigurasjonen kan integreres med SSO-leverandÃ¸ren din og sikrer at alle brukere kun fÃ¥r tilgang til din interne AI-gateway.
+
+---
+
+### SSO-integrasjon
+
+Gjennom den sentrale konfigurasjonen kan Apex integreres med organisasjonens SSO-leverandÃ¸r for autentisering.
+
+Dette lar Apex fÃ¥ legitimasjon for din interne AI-gateway gjennom ditt eksisterende identitetsadministrasjonssystem.
+
+---
+
+### Intern AI-gateway
+
+Med den sentrale konfigurasjonen kan Apex ogsÃ¥ konfigureres til kun Ã¥ bruke din interne AI-gateway.
+
+Du kan ogsÃ¥ deaktivere alle andre AI-leverandÃ¸rer, og sikre at alle forespÃ¸rsler gÃ¥r gjennom organisasjonens godkjente infrastruktur.
+
+---
+
+### Egen hosting
+
+Selv om vi anbefaler Ã¥ deaktivere delingssidene for Ã¥ sikre at dataene dine aldri forsvinner
+organisasjonen din, kan vi ogsÃ¥ hjelpe deg med Ã¥ vÃ¦re vert for dem pÃ¥ din infrastruktur.
+
+Dette er nÃ¥ pÃ¥ veikartet vÃ¥rt. Hvis du er interessert, **<a href={email}>gi oss beskjed</a>**.
+
+---
+
+## Ofte stilte spÃ¸rsmÃ¥l (FAQ)
+
+<details>
+<summary>Hva er Apex Enterprise?</summary>
+
+Apex Enterprise er for organisasjoner som Ã¸nsker Ã¥ sikre at deres kode og data aldri forlater deres infrastruktur. Den kan gjÃ¸re dette ved Ã¥ bruke en sentralisert konfigurasjon som integreres med din SSO og interne AI gateway.
+
+</details>
+
+<details>
+<summary>Hvordan kommer jeg i gang med Apex Enterprise?</summary>
+
+Bare sett i gang en intern prÃ¸veversjon med teamet ditt. Apex lagrer som standard ikke koden eller kontekstdataene dine, noe som gjÃ¸r det enkelt Ã¥ komme i gang.
+
+SÃ¥ **<a href={email}>kontakt oss</a>** for Ã¥ diskutere priser og implementeringsalternativer.
+
+</details>
+
+<details>
+<summary>Hvordan fungerer bedriftsprising?</summary>
+
+Vi tilbyr bedriftspriser per bruker. Hvis du har din egen LLM-gateway, tar vi ikke betalt for tokens som brukes. For ytterligere detaljer, **<a href={email}>kontakt oss</a>** for et tilpasset tilbud basert pÃ¥ organisasjonens behov.
+
+</details>
+
+<details>
+<summary>Er dataene mine trygge med Apex Enterprise?</summary>
+
+Ja. Apex lagrer ikke koden eller kontekstdataene dine. All behandling skjer lokalt eller gjennom direkte API-anrop til AI-leverandÃ¸ren din. Med sentral konfigurasjon og SSO-integrasjon forblir dataene dine sikre i organisasjonens infrastruktur.
+
+</details>
+
+<details>
+<summary>Kan vi bruke vÃ¥rt eget private NPM-register?</summary>
+
+Apex stÃ¸tter private npm-registre gjennom Bun sin innebygde stÃ¸tte for .npmrc-filer. Hvis organisasjonen din bruker et privat register, som JFrog Artifactory, Nexus eller lignende, sÃ¸rg for at utviklerne er autentisert fÃ¸r du kjÃ¸rer Apex.
+
+Slik setter du opp autentisering med ditt private register:
+
+```bash
+npm login --registry=https://your-company.jfrog.io/api/npm/npm-virtual/
+```
+
+Dette oppretter `~/.npmrc` med autentiseringsdetaljer. Apex vil automatisk
+oppdage dette.
+
+:::caution
+Du mÃ¥ vÃ¦re logget inn i det private registeret fÃ¸r du kjÃ¸rer Apex.
+:::
+
+Alternativt kan du konfigurere en `.npmrc`-fil manuelt:
+
+```bash title="~/.npmrc"
+registry=https://your-company.jfrog.io/api/npm/npm-virtual/
+//your-company.jfrog.io/api/npm/npm-virtual/:_authToken=${NPM_AUTH_TOKEN}
+```
+
+Utviklere mÃ¥ vÃ¦re logget pÃ¥ det private registeret fÃ¸r de kjÃ¸rer Apex for Ã¥ sikre at pakker kan installeres fra bedriftsregisteret.
+
+</details>
